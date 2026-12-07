@@ -130,7 +130,7 @@ The Task Board is the execution register. Do not create competing task status or
 
 ## 8. Context framework map
 
-The shared framework is organized as follows. Files not yet present are planned locations, not existing instructions; create them only as part of the framework work.
+The shared framework is organized as follows. The three Backend contexts listed below are present; other paths in the module index may still be planned until their files are created.
 
 - `/AGENTS.md` — repository-wide agent operating rules.
 - `docs/agent/START_HERE.md` — this entry point and project reference map.
@@ -141,7 +141,7 @@ The shared framework is organized as follows. Files not yet present are planned 
 - [`docs/agent/EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) — task workflow, branch/PR, and handoff protocol.
 - [`docs/agent/QUALITY_GATES.md`](QUALITY_GATES.md) — acceptance and evidence requirements by gate.
 - [`docs/agent/OPEN_DECISIONS.md`](OPEN_DECISIONS.md) — decision register with owner, status, and decision evidence.
-- [`docs/agent/modules/README.md`](modules/README.md) — module context index and authoring guide.\n- `docs/agent/modules/backend/*.md`, `flutter/*.md`, `cross-cutting/*.md` — focused module/feature context files.
+- [`docs/agent/modules/README.md`](modules/README.md) — module context index and authoring guide.\n- [`backend/authentication-and-otp.md`](modules/backend/authentication-and-otp.md) — Backend registration, email OTP, sign-in and password reset.\n- [`backend/identity-and-access.md`](modules/backend/identity-and-access.md) — Firebase ID-token verification, application identity and authorization.\n- [`backend/accounts-and-profiles.md`](modules/backend/accounts-and-profiles.md) — UserAccount, role-specific profiles and Customer default address.\n- Additional `backend/`, `flutter/`, and `cross-cutting/` context files — load only when present and relevant to the task.
 - `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
 
