@@ -9,14 +9,15 @@
 
 1. Read the repository-root [`AGENTS.md`](../../AGENTS.md) completely.
 2. Read this file completely.
-3. Read [`DOCUMENT_AUTHORITY.md`](DOCUMENT_AUTHORITY.md) completely before resolving source conflicts or making a requirements/scope/architecture interpretation.
+3. Read [`DOCUMENT_AUTHORITY.md`](DOCUMENT_AUTHORITY.md) before resolving a requirements/scope/architecture interpretation or conflict.
 4. Read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) when a product/system overview is useful.
 5. For implementation, read [`ARCHITECTURE_GUARDRAILS.md`](ARCHITECTURE_GUARDRAILS.md) and [`ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md); read [`EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) before starting, branching, handing off, or reporting a task.
-6. Identify the exact WBS ID and its single human Owner in the current `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled`.
-7. Read that task's dependencies, deliverables, acceptance criteria, and applicable gates.
-8. Read the relevant sections of the authoritative project references below. Read full documents when the task crosses domains or boundaries are unclear.
-9. Load the applicable module context and task context, if present.
-10. Inspect the current repository, implementation, tests, configuration, and Git state before changing anything.
+6. Before implementing a task, check relevant entries in [`OPEN_DECISIONS.md`](OPEN_DECISIONS.md). Before defining or claiming a test/gate result, read [`QUALITY_GATES.md`](QUALITY_GATES.md).
+7. Identify the exact WBS ID and its single human Owner in the current `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled`.
+8. Read that task's dependencies, deliverables, acceptance criteria, and applicable gates.
+9. Read the relevant sections of the authoritative project references below. Read full documents when the task crosses domains or boundaries are unclear.
+10. Use [`modules/README.md`](modules/README.md) to identify and load only the applicable Backend, Flutter, and cross-cutting module contexts. Load task context too, if present.
+11. Inspect the current repository, implementation, tests, configuration, and Git state before changing anything.
 
 For informational questions that do not change project files, use the relevant available sources without inventing a WBS assignment. For implementation or repository changes, a valid WBS ID and identifiable human Owner are mandatory. If required source material or task details are unavailable, report the exact gap; do not invent them.
 
@@ -41,7 +42,7 @@ Supporting planning context:
 
 ### 2.1 Document authority
 
-- **Detailed conflict and authority rules:** [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md).\n- **Product/system overview:** [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).\n- **Technical invariants:** [ARCHITECTURE_GUARDRAILS.md](ARCHITECTURE_GUARDRAILS.md).\n- **Coding/testing practices:** [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md).\n- **Task execution protocol:** [EXECUTION_WORKFLOW.md](EXECUTION_WORKFLOW.md).\n- **MVP requirements:** SRS v2.1.
+- **Detailed conflict and authority rules:** [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md).\n- **Product/system overview:** [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).\n- **Technical invariants:** [ARCHITECTURE_GUARDRAILS.md](ARCHITECTURE_GUARDRAILS.md).\n- **Coding/testing practices:** [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md).\n- **Task execution protocol:** [EXECUTION_WORKFLOW.md](EXECUTION_WORKFLOW.md).\n- **Quality gates and evidence:** [QUALITY_GATES.md](QUALITY_GATES.md).\n- **Open decisions / validation:** [OPEN_DECISIONS.md](OPEN_DECISIONS.md).\n- **Module context map:** [modules/README.md](modules/README.md).\n- **MVP requirements:** SRS v2.1.
 - **MVP boundary and deferred/Production scope:** Scope Baseline v1.1, read together with SRS v2.1.
 - **Technical design:** Architecture v1.0.1 EN/AR, the current reconciled architecture.
 - **Task identity, ownership, dependencies, deliverables, gates, acceptance criteria, and target dates:** Task Board v1.2.
@@ -138,9 +139,9 @@ The shared framework is organized as follows. Files not yet present are planned 
 - [`docs/agent/ARCHITECTURE_GUARDRAILS.md`](ARCHITECTURE_GUARDRAILS.md) — maintainable technical invariants extracted from Architecture v1.0.1.
 - [`docs/agent/ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md) — language/framework/code/test/security conventions.
 - [`docs/agent/EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) — task workflow, branch/PR, and handoff protocol.
-- `docs/agent/QUALITY_GATES.md` — acceptance and evidence requirements by gate.
-- `docs/agent/OPEN_DECISIONS.md` — decision register with owner, status, and decision evidence.
-- `docs/agent/modules/*.md` — module-specific context.
+- [`docs/agent/QUALITY_GATES.md`](QUALITY_GATES.md) — acceptance and evidence requirements by gate.
+- [`docs/agent/OPEN_DECISIONS.md`](OPEN_DECISIONS.md) — decision register with owner, status, and decision evidence.
+- [`docs/agent/modules/README.md`](modules/README.md) — module context index and authoring guide.\n- `docs/agent/modules/backend/*.md`, `flutter/*.md`, `cross-cutting/*.md` — focused module/feature context files.
 - `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
 
