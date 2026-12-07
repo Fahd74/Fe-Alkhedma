@@ -9,11 +9,12 @@
 
 1. Read the repository-root [`AGENTS.md`](../../AGENTS.md) completely.
 2. Read this file completely.
-3. Identify the exact WBS ID and its single human Owner in the current `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled`.
-4. Read that task's dependencies, deliverables, acceptance criteria, and applicable gates.
-5. Read the relevant sections of the authoritative project references below. Read full documents when the task crosses domains or boundaries are unclear.
-6. Read the applicable module context and task context, if present.
-7. Inspect the current repository, implementation, tests, configuration, and Git state before changing anything.
+3. Read [`DOCUMENT_AUTHORITY.md`](DOCUMENT_AUTHORITY.md) completely before resolving source conflicts or making a requirements/scope/architecture interpretation.
+4. Identify the exact WBS ID and its single human Owner in the current `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled`.
+5. Read that task's dependencies, deliverables, acceptance criteria, and applicable gates.
+6. Read the relevant sections of the authoritative project references below. Read full documents when the task crosses domains or boundaries are unclear.
+7. Read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) when a product/system overview is useful, then load the applicable module context and task context, if present.
+8. Inspect the current repository, implementation, tests, configuration, and Git state before changing anything.
 
 For informational questions that do not change project files, use the relevant available sources without inventing a WBS assignment. For implementation or repository changes, a valid WBS ID and identifiable human Owner are mandatory. If required source material or task details are unavailable, report the exact gap; do not invent them.
 
@@ -38,7 +39,7 @@ Supporting planning context:
 
 ### 2.1 Document authority
 
-- **MVP requirements:** SRS v2.1.
+- **Detailed conflict and authority rules:** [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md).\n- **Product/system overview:** [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).\n- **MVP requirements:** SRS v2.1.
 - **MVP boundary and deferred/Production scope:** Scope Baseline v1.1, read together with SRS v2.1.
 - **Technical design:** Architecture v1.0.1 EN/AR, the current reconciled architecture.
 - **Task identity, ownership, dependencies, deliverables, gates, acceptance criteria, and target dates:** Task Board v1.2.
@@ -130,8 +131,8 @@ The shared framework is organized as follows. Files not yet present are planned 
 
 - `/AGENTS.md` — repository-wide agent operating rules.
 - `docs/agent/START_HERE.md` — this entry point and project reference map.
-- `docs/agent/PROJECT_CONTEXT.md` — concise product and system overview.
-- `docs/agent/DOCUMENT_AUTHORITY.md` — detailed source hierarchy and conflict examples.
+- [`docs/agent/PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) — concise product and system overview.
+- [`docs/agent/DOCUMENT_AUTHORITY.md`](DOCUMENT_AUTHORITY.md) — detailed source hierarchy and conflict examples.
 - `docs/agent/ARCHITECTURE_GUARDRAILS.md` — maintainable technical invariants extracted from Architecture v1.0.1.
 - `docs/agent/ENGINEERING_STANDARDS.md` — language/framework/code/test/security conventions.
 - `docs/agent/EXECUTION_WORKFLOW.md` — task workflow, branch/PR, and handoff protocol.
