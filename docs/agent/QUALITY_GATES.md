@@ -35,8 +35,6 @@ A WBS task does not become Done merely because its target date passed or code wa
 
 ## 3. API Capability Gate
 
-<text-placeholder></text-placeholder>
-
 **Primary WBS:** `SH-API-01` — Capability API contract freeze and OpenAPI baseline (Owner: Fahd).  
 **Applies before:** Backend and Flutter implementation proceed in parallel for a capability; dependent integration uses that contract.
 
