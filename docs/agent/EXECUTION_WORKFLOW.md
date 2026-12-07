@@ -1,0 +1,268 @@
+# Home Services Marketplace — Execution Workflow
+
+**Status:** Approved / Active  
+**Version:** 0.1  
+**Baseline date:** 08 December 2026  
+**Audience:** Human task Owners, Technical Lead, AI Agents and contributors.
+
+> This is an operational workflow derived from Task Board v1.2, Implementation Handoff v1.0.1, Architecture v1.0.1 and repository instructions. The Task Board remains the execution register. This document does not reassign Owners, create WBS tasks, change dependencies, or approve implementation.
+
+## 1. Non-negotiable execution principles
+
+- Every implementation task must have one exact WBS ID and exactly one human Owner.
+- The human Owner remains accountable for scope, implementation quality, tests, fixes, evidence and acceptance.
+- An AI Agent is an execution assistant, not a WBS Owner and not an approver.
+- Fahd is Technical Lead and final reviewer. Cross-module and security changes require Fahd's review; final release Go/No-Go remains a human decision.
+- No dependency or mandatory gate may be bypassed because of schedule pressure.
+- A target date passing is not proof that a task or dependency is complete.
+- Do not mark a task Done/Accepted based only on generated code, file existence, a commit, a build, or one successful command.
+- Use the current Task Board and actual evidence for status. Its v1.2 copy is a dated planning snapshot, not a live status service.
+
+## 2. Agent entry and context loading
+
+Before making project changes, the Agent must:
+
+1. Read repository-root `AGENTS.md`.
+2. Read `docs/agent/START_HERE.md`.
+3. Read `DOCUMENT_AUTHORITY.md` before resolving a requirements/scope/architecture interpretation or conflict.
+4. Read the relevant portions of `PROJECT_CONTEXT.md`, `ARCHITECTURE_GUARDRAILS.md`, and `ENGINEERING_STANDARDS.md`.
+5. Locate the current Task Board and identify the exact WBS ID and its single human Owner.
+6. Read the WBS row and applicable sheet(s): dependencies, deliverable, acceptance criteria, Definition of Done, start gate, Codex support and relevant Governance/Offline/API details.
+7. Read the authoritative SRS, Scope Baseline and Architecture sections needed for that task.
+8. Inspect the actual repository structure, Git status, tests, manifests, existing patterns, environment templates and current branch before editing.
+
+For an informational question that does not change project files, answer from relevant sources without inventing a WBS assignment. For implementation, tests, or repository changes, a valid WBS ID and named human Owner are mandatory. If either is missing or cannot be verified, stop before changing code and request direction.
+
+## 3. Task readiness / pre-flight
+
+A task is ready to start only when the Agent/Owner can identify:
+
+- WBS ID and exact task title.
+- Single human Owner.
+- Required deliverable(s).
+- Acceptance criteria and Definition of Done.
+- All predecessor tasks and current completion evidence.
+- Applicable API, Firestore Security, External Services, Offline or Release gates.
+- Relevant module ownership and cross-domain contracts.
+- Available environment, tools, test data and safe credentials.
+- Any explicit approval required for the proposed change.
+
+### 3.1 Dependency verification
+
+Read the Task Board dependency column, then verify each predecessor with current evidence:
+
+- Do not infer completion from a date or dashboard target.
+- Do not infer completion from a teammate's informal statement if the task's evidence is missing.
+- Check the dependency's required deliverable and acceptance criteria.
+- Confirm the consuming integration gate has passed before integrating against it.
+- If blocked, report the exact dependency/gate and missing evidence. Work on independent tasks may continue if it does not depend on the blocked item.
+
+## 4. Task execution lifecycle
+
+### Stage 1 — Understand
+
+- Restate the desired outcome in terms of the acceptance criteria.
+- Identify affected Flutter feature(s), Backend module(s), API contracts, data collections, Security Rules, local storage and external services.
+- Confirm what is explicitly out of scope.
+- List assumptions and distinguish supported facts from implementation proposals.
+- Identify whether the change is within one module or crosses module/security/API boundaries.
+
+### Stage 2 — Plan
+
+For non-trivial work, prepare a concise plan including:
+
+- Files/components expected to change.
+- Relevant domain and integration boundaries.
+- Implementation steps in dependency order.
+- Tests to add/run.
+- Risks and rollback/recovery considerations where applicable.
+- Open decisions and gates.
+
+Proceed if the task is sufficiently specified, prerequisites pass, and the work is within approved scope. Pause only for a real blocker, unresolved decision, missing authorization, or failed prerequisite gate.
+
+### Stage 3 — Inspect and implement
+
+- Inspect existing code and follow repository conventions.
+- Prefer a minimal cohesive change; avoid unrelated refactoring.
+- Keep changes scoped to the assigned WBS and module.
+- Keep presentation, application/state, domain and data/integration layers separate on Flutter.
+- Keep Flask controllers thin and place invariants in the owning Domain/Application Service.
+- Use adapters for Firebase, FCM, email, storage and other infrastructure providers.
+- Do not bypass Backend for business writes.
+- Do not change API/data/security contracts or module ownership without the required human decision/review.
+- Do not add deferred/Production-only scope.
+- Keep secrets and private user data out of source control and logs.
+
+### Stage 4 — Verify
+
+Run the relevant checks required by the task, which may include:
+
+- Formatting and static analysis.
+- Flutter unit/widget tests.
+- Flask domain/unit/API tests.
+- Firestore Emulator positive/negative Security Rules tests.
+- API/OpenAPI contract validation.
+- Transaction, concurrency, idempotency and expectedVersion conflict tests.
+- Offline cache/draft/migration/encryption/UID-isolation tests.
+- Integration/E2E tests in a non-production environment.
+- Physical Android device, permission, FCM receipt, network-switching or storage checks.
+- 25-user non-production performance tests.
+
+For every check, record the exact command, environment/toolchain, exit/test result, skipped cases, failures and evidence location. If an environment/device/credential is unavailable, mark that verification Not Run/Blocked. Do not substitute a mock test for the corresponding live/physical evidence.
+
+### Stage 5 — Review the diff
+
+Before handoff:
+
+- Inspect the complete diff and changed-file list.
+- Check for scope creep, wrong Domain ownership, contract drift and accidental API/schema changes.
+- Check security, role/participant authorization, owner_uid isolation and data exposure.
+- Check that no secret, credential, test export, personal data, local database, build artifact or machine-specific file was added.
+- Check no new billing dependency, queue/outbox/worker, offline mutation replay or other prohibited behavior was introduced.
+- Check relevant tests still cover positive, negative, error, conflict and edge cases.
+- Explain any intentionally skipped tests and outstanding risk.
+
+### Stage 6 — Human review and acceptance
+
+- The task Owner reviews the work and evidence against the Task Board acceptance criteria.
+- The Owner resolves findings, reruns affected checks and records the evidence.
+- Fahd reviews cross-module/security changes and performs the Technical Lead/final review responsibilities in the Handoff.
+- Only the named human Owner and required reviewer can accept the task.
+- Do not self-approve or mark a task Done/Accepted on behalf of its Owner.
+- Update the Task Board only through the project's agreed human ownership/status process and only when evidence supports the change.
+
+## 5. Branch, commit and pull-request discipline
+
+### 5.1 Feature and task implementation
+
+- Use a dedicated task branch and PR for ordinary application implementation, following the convention already established in the repository.
+- Inspect existing branch names and PR workflow before creating a branch.
+- If no branch naming or PR convention has been established, do not invent one and present it as approved. Ask the Owner/Technical Lead or record it as a repository-setup decision under SH-BE-01.
+- Do not commit ordinary feature implementation directly to the default branch.
+- Keep each commit focused with a descriptive message.
+- Preserve unrelated working-tree changes; never overwrite another contributor's work.
+- Do not force-push or rewrite shared history without explicit authorization.
+
+### 5.2 Agent Context Framework maintenance exception
+
+The Project Owner has explicitly delegated direct creation and maintenance of `/AGENTS.md` and `docs/agent/**` to the designated context maintainer. Within that narrow scope, new/updated framework files may be committed directly to the configured default branch without waiting for per-file review.
+
+This exception is only for Agent Context Framework files. It does **not** authorize:
+
+- Application/backend code or tests outside the framework.
+- Changes to canonical SRS, Scope Baseline, Architecture, Task Board, Handoff or README sources.
+- Data migrations, secrets/configuration changes, production operations or deployments.
+- Destructive repository operations, force pushes, branch protection changes or unrelated administration.
+
+Do not generalize the framework direct-commit permission to ordinary WBS implementation.
+
+## 6. Human collaboration and escalation
+
+- One Owner per WBS task; no Buddy/shared ownership assignment.
+- Team members report blockers against the exact dependency/WBS/gate promptly.
+- Fahd is Technical Lead and final reviewer; cross-module and security changes require Fahd's review.
+- The Owner remains responsible for accepting their assigned work.
+- Ask for a Project Owner decision when product scope, an unresolved policy, or a cross-source conflict affects implementation.
+- Ask for Technical Lead review when a solution changes architecture, module ownership, shared contracts, database/security boundaries or shared infrastructure.
+- Never silently change WBS ownership, dependencies, acceptance criteria, scope, architecture or authorization boundaries.
+
+### 6.1 Blocker report
+
+Every blocker report should contain:
+
+- WBS ID and task Owner.
+- Exact failed dependency or gate.
+- Required evidence and what is currently missing.
+- Relevant source section / API / module / file.
+- Implementation or acceptance impact.
+- Safe independent work that can continue.
+- Exact human decision/review needed.
+
+Do not use vague labels such as "blocked by backend" without identifying the exact contract or prerequisite.
+
+## 7. External services and environments
+
+- Use non-production test projects/accounts/data for API, emulator, storage, email, FCM, performance, and E2E tests.
+- Inject credentials through the approved environment/secret mechanism. Never commit credentials or ask a user to paste them into committed files.
+- Confirm each provider's current free-tier and policy constraints rather than relying on old documentation or assumption.
+- Do not claim email deliverability, physical FCM receipt, Supabase privacy/authorization, hosting stability, or Android Keystore compatibility without direct evidence.
+- Render Free is a candidate, not a verified deployment target; PythonAnywhere Free is a fallback candidate. Measure cold starts and operational limitations in the hosting PoC.
+- Never enable Firebase Blaze/Billing to make a task easier.
+- Do not run destructive load tests against production.
+
+## 8. Mandatory project gates
+
+Follow the exact dependency graph and criteria in Task Board v1.2 and Architecture v1.0.1. Major gates include:
+
+| Gate | Minimum expected evidence |
+|---|---|
+| API Capability Gate | Frozen DTOs, validation, request/response/error contracts, pagination, idempotency and expectedVersion; valid OpenAPI, examples, contract tests and approval record. |
+| Firestore Security Gate | Executable Rules, positive/negative Emulator results, denied client business writes, role/participant/ownership checks and Backend authorization tests. |
+| External Services Gate | Free-tier/no-billing proof, secure provider credentials, permission/timeout/failure behavior, logs and relevant live evidence. |
+| Offline Gate | Drift migrations, SQLCipher + Keystore proof, UID isolation, TTL/refresh, draft lifecycle, 409 conflict review and device/network evidence; logout retention choice remains a Project Owner decision. |
+| Feature Freeze | All required integration tasks complete; no new feature scope. |
+| System Test / Release Gate | E2E, security, Offline, regression, performance and Android-device results recorded; no unresolved critical/high defects before Release Candidate. |
+| Final Review / Handoff | Human Go/No-Go, APK/build ID, reachable Backend, prepared demo accounts/data, rehearsed core flow, test reports, known limitations and operations/redeploy information. |
+
+A gate is passed only when its required evidence is available and accepted by the responsible human reviewer. A configuration file, mock, planned PoC, target date, or generated test script is not sufficient.
+
+## 9. Required task completion report
+
+Use this structure when handing work to the human Owner:
+
+```text
+WBS ID / Task:
+Human Owner:
+Status: Not Started / In Progress / Implemented — Not Verified /
+        Verified — Evidence Available / Blocked / Accepted by Human Owner / Reviewer
+
+Scope completed:
+Files changed:
+Implementation summary:
+
+Tests/checks:
+- Command:
+- Environment / toolchain:
+- Result / exit code:
+- Passed / failed / skipped:
+- Evidence path or report:
+
+Manual / external verification:
+- What was checked:
+- Device / provider / environment:
+- Evidence:
+- Not tested / limitations:
+
+Open decisions / blockers:
+Dependency and gate impact:
+Security / privacy / no-billing review:
+Human review required:
+Acceptance decision / reviewer:
+```
+
+Use exact statuses; do not claim Verified when evidence is partial. The Agent can recommend acceptance but cannot approve its own output.
+
+## 10. Release and handoff discipline
+
+A usable MVP handoff is not merely a successful APK build. Follow the Task Board/Handoff for the current release checklist. The v1.2 handoff pack describes the intended package as including:
+
+- Android APK and build/version identifier.
+- Reachable test Backend, environment details and health check.
+- Prepared Customer and Provider demo accounts plus seeded service/booking data.
+- Rehearsed core journey: registration/login → Provider setup → Discovery → Booking/offer → negotiation/clarification → Accepted Booking → chat → completion → review.
+- Applicable unit/widget/API/integration/security/Offline/E2E/performance/regression reports.
+- Known limitations, deployment/restart instructions, logs/health-check access and rollback/redeploy steps.
+- Explicit confirmation that Firebase Blaze/Billing was not introduced.
+
+Do not deploy a Release Candidate before required system-test results are recorded and accepted. Human Go/No-Go is mandatory.
+
+## 11. Source references
+
+- [`AGENTS.md`](../../AGENTS.md) — repository-wide rules and required reporting.
+- [`START_HERE.md`](START_HERE.md) — mandatory context loading and project references.
+- [`DOCUMENT_AUTHORITY.md`](DOCUMENT_AUTHORITY.md) — source authority and conflict handling.
+- [`ARCHITECTURE_GUARDRAILS.md`](ARCHITECTURE_GUARDRAILS.md) — technical invariants.
+- [`ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md) — implementation and verification standards.
+- `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled` — WBS owners, dependencies, deliverables, gates and acceptance criteria.
+- `Home_Services_Marketplace_Implementation_Handoff_v1.0.1` — execution sequence, owner/reviewer rules and release acceptance.
+- `Home_Services_Marketplace_System_Architecture_Design_v1.0.1_EN` — current technical design baseline.
