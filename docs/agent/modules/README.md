@@ -26,15 +26,15 @@ Then load:
 
 Do **not** load every module file by default. Use the task's WBS scope and dependency graph to determine which contexts are necessary. A cross-module task may require more than one module context and the applicable cross-cutting contracts.
 
-## 2. Planned Backend module contexts
+## 2. Backend module contexts
 
-The module names and ownership below follow Architecture v1.0.1 Sections 7–10. File paths are planned locations; a listed file is not considered available until it exists in the repository.
+The module names and ownership below follow Architecture v1.0.1 Sections 7–10. The first three Backend contexts are present and linked below; remaining paths are planned until their files are created.
 
 | Context file | Backend module ownership | Load when |
 |---|---|---|
-| `backend/authentication-and-otp.md` | Email verification and password-reset OTP lifecycle; Firebase Auth coordination. | Registration, verification, sign-in coordination, password reset, OTP delivery/rate limits. |
-| `backend/identity-and-access.md` | Firebase ID-token verification, application identity, role/account-state checks and authorization. | Protected API authentication, ownership/participant checks, authorization matrix, Security Rules integration. |
-| `backend/accounts-and-profiles.md` | UserAccount, CustomerProfile, ProviderProfile, shared identity and Customer default address. | Account/profile reads and edits, role/profile creation, default-address behavior, identity display. |
+| [backend/authentication-and-otp.md](backend/authentication-and-otp.md) | Email verification and password-reset OTP lifecycle; Firebase Auth coordination. | Registration, verification, sign-in coordination, password reset, OTP delivery/rate limits. |
+| [backend/identity-and-access.md](backend/identity-and-access.md) | Firebase ID-token verification, application identity, role/account-state checks and authorization. | Protected API authentication, ownership/participant checks, authorization matrix, Security Rules integration. |
+| [backend/accounts-and-profiles.md](backend/accounts-and-profiles.md) | UserAccount, CustomerProfile, ProviderProfile, shared identity and Customer default address. | Account/profile reads and edits, role/profile creation, default-address behavior, identity display. |
 | `backend/provider-management.md` | ProviderService, fixed catalogue, ProviderCoverage, Governorate, ProviderWorkingSchedule and WorkingPeriod. | Provider setup, one-service replacement, Starting Price, governorate coverage and working hours. |
 | `backend/discovery.md` | Read-only provider/service queries, search, governorate filtering, sorting and pagination. | Search/listing/provider details and Discovery read models. |
 | `backend/booking.md` | Booking Aggregate Root, request snapshots, PriceOffer negotiation, AppointmentProposal, ClarificationRequest, cancellation, lifecycle and history. Negotiation/Clarification are within Booking. | Booking creation, edit locks, price/appointment agreement, clarification, rescheduling, cancellation, status transitions and concurrency. |
@@ -120,7 +120,7 @@ Every future module/feature context should use this structure. Omit sections tha
 
 Create contexts in dependency/value order, not alphabetically:
 
-1. Authentication & OTP; Identity & Access; Accounts & Profiles.
+1. **Available:** Authentication & OTP; Identity & Access; Accounts & Profiles.
 2. Provider Management.
 3. Discovery.
 4. Booking (including negotiation and clarification).
