@@ -1,0 +1,144 @@
+# Home Services Marketplace — Agent Context Entry Point
+
+**Status:** Approved / Active  
+**Version:** 0.1  
+**Baseline date:** 08 December 2026  
+**Purpose:** Give every team member and AI agent a consistent starting point without duplicating authoritative project documents.
+
+## 1. Mandatory reading order
+
+1. Read the repository-root [`AGENTS.md`](../../AGENTS.md) completely.
+2. Read this file completely.
+3. Identify the exact WBS ID and its single human Owner in the current `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled`.
+4. Read that task's dependencies, deliverables, acceptance criteria, and applicable gates.
+5. Read the relevant sections of the authoritative project references below. Read full documents when the task crosses domains or boundaries are unclear.
+6. Read the applicable module context and task context, if present.
+7. Inspect the current repository, implementation, tests, configuration, and Git state before changing anything.
+
+For informational questions that do not change project files, use the relevant available sources without inventing a WBS assignment. For implementation or repository changes, a valid WBS ID and identifiable human Owner are mandatory. If required source material or task details are unavailable, report the exact gap; do not invent them.
+
+If an Agent does not automatically discover `AGENTS.md`, explicitly provide both `AGENTS.md` and this file, plus the applicable module/task context.
+
+## 2. Canonical project references
+
+The following are the canonical project documents. Their current approved copies must be available to the team (recommended repository location: `docs/project-reference/`). Preserve exact filenames and version numbers. A filename in this table does not prove that the file is present in the current checkout.
+
+| Reference | Authority and intended use |
+|---|---|
+| `Home_Services_Marketplace_SRS_English_v2.1.docx` | Authoritative functional and non-functional MVP requirements. |
+| `Home_Services_Marketplace_MVP_Scope_Baseline_English_v1.1.docx` | Approved MVP boundaries and deferred/Production-only scope. Read with the SRS. |
+| `Home_Services_Marketplace_System_Architecture_Design_v1.0.1_EN.docx` | Current reconciled technical, domain, data, API, security, Offline, and validation design. |
+| `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled.xlsx` | Execution register for 51 WBS IDs, single human Owners, dependencies, deliverables, gates, acceptance criteria, and target dates. |
+| `Home_Services_Marketplace_Implementation_Handoff_v1.0.1.docx` | Practical kickoff guide, execution sequence, mandatory gates, ownership/review rules, and known open/unverified items. |
+| `README_Home_Services_Marketplace_Handoff_Pack_v1.2.txt` | Pack contents, document authority, current open/unverified status, and planning-date caveat. Included inside the v1.2 handoff ZIP. |
+
+Supporting planning context:
+
+- `Home_Services_Marketplace_Detailed_Design_and_Implementation_Roadmap_v1.0_AR.docx` is supporting planning history only. It does not override the current SRS, Scope Baseline, Architecture, or Task Board.
+
+### 2.1 Document authority
+
+- **MVP requirements:** SRS v2.1.
+- **MVP boundary and deferred/Production scope:** Scope Baseline v1.1, read together with SRS v2.1.
+- **Technical design:** Architecture v1.0.1 EN/AR, the current reconciled architecture.
+- **Task identity, ownership, dependencies, deliverables, gates, acceptance criteria, and target dates:** Task Board v1.2.
+- **Kickoff and execution guidance:** Implementation Handoff v1.0.1.
+- **Pack index and status caveats:** README v1.2.
+- **Supporting roadmap:** planning context only; not an override source.
+
+Apply the relevant authority above rather than treating the table as one simple chronological ranking. If two authoritative sources conflict and these rules do not resolve the issue, stop the affected work, quote the exact sections/statements, explain the impact, and request a Project Owner / Technical Lead decision. Do not silently choose one interpretation.
+
+Agent-context Markdown files are derived operational guidance. They must never silently override the canonical project documents.
+
+## 3. Project baseline at a glance
+
+- Product: Android Home Services Marketplace connecting Customers with Service Providers.
+- Required stack: Flutter Android application with Bloc/Cubit; Flask Modular Monolith backend; Firebase Authentication and Cloud Firestore; FCM for push notifications.
+- MVP has no in-app payments, wallet, payment collection, commissions, or Firebase Blaze/Billing dependency. Firebase Spark only.
+- Figma UI/UX is complete. Implement the approved Design System and reusable components; redesign is not implied.
+- Backend is authoritative for business-changing operations. Flutter direct Firestore access is restricted to the approved read/listener allowlist and the applicable Security Rules gate.
+- This summary is a navigation aid, not a replacement for the SRS, Scope Baseline, or Architecture.
+
+## 4. High-impact architecture and business guardrails
+
+Read the relevant Architecture and SRS sections before implementation.
+
+- Booking is the single owner of Booking lifecycle rules and state transitions. Negotiation and Clarification are capabilities within Booking.
+- Chat and Reviews do not change Booking state directly; they use Booking-owned eligibility contracts.
+- Discovery is read-only. Provider Management owns provider services, coverage, and working schedule. Reviews & Ratings owns rating summaries.
+- Shared Media owns physical asset/file lifecycle; consuming domains own attachment eligibility and business rules.
+- Each account has one fixed role (Customer or Service Provider) and exactly one matching role-specific profile. Shared identity/basic data belongs to `UserAccount`.
+- Business mutation APIs follow the approved `expectedVersion` and `Idempotency-Key` semantics. Stale-version conflicts require user review; do not silently overwrite.
+- Notifications are push-delivery only. After a business commit, the backend attempts direct best-effort FCM delivery. Do not add a Queue, Outbox, Worker, or scheduled retry. Push failure does not roll back the business commit.
+- Offline local storage is a read cache plus unsent drafts, not an alternative business-write system. No offline business-write queue, automatic replay, or Last Write Wins.
+- SQLCipher with an Android Keystore-protected key is the selected Offline encryption design; implementation and Android compatibility require verification.
+- Provider search geographic filtering is governorate-only.
+- Follow SRS v2.1 for current Booking behavior. Do not revive superseded rules such as a four-hour response deadline, Expired Booking status, or automatic time-based reminders.
+
+## 5. MVP scope guardrails
+
+Always check SRS v2.1 and Scope Baseline v1.1 for exact rules. Do not reintroduce deferred/excluded items into MVP without an explicit approved scope change. High-impact exclusions include:
+
+- Admin role/dashboard and provider verification/approval.
+- Online payments, wallets, payment collection, commissions, Firebase Blaze, or any billing dependency.
+- Phone OTP/sign-in verification.
+- Maps, GPS, navigation, or automatic precise-location detection.
+- City/area, distance, or precise-location provider filtering; filtering is governorate-only.
+- iOS/tablet support, favorites, coupons, advanced analytics, or AI assistant features.
+- In-app notification center/history, regular chat-message push, and time-based/deadline reminders.
+- Regular-chat attachments; regular chat is text-only in the MVP.
+- Account deletion workflow, Daily Backup, and MVP RPO/RTO targets.
+- Automatic offline submission/replay of drafts or booking transactions.
+
+Do not assume a feature is in scope merely because a library or service is available.
+
+## 6. Open and unverified items
+
+The v1.2 Handoff Pack records the following statuses as of **07 December 2026**. This is a dated snapshot, not live project status. Re-check the current Task Board, repository, and evidence before relying on any item.
+
+| Item | Recorded status and required handling |
+|---|---|
+| Logout cache/draft retain-vs-clear | **Open Project Owner decision.** Immediate in-memory session isolation and `owner_uid` separation are mandatory. Do not independently choose destructive cleanup or retention. |
+| Firestore Security Rules Emulator coverage | Not evidenced as passed in the handoff snapshot. Require positive and negative Emulator tests and applicable gate evidence. |
+| API Capability contracts / OpenAPI | Contract freeze recorded as open. Do not invent DTOs, validation, error, pagination, idempotency, or `expectedVersion` behavior where unspecified. |
+| Supabase Storage | Selected MVP direction; free-tier suitability, privacy, bucket/path policies, and operational proof require verification. |
+| Brevo email delivery | Free-tier, sender/domain, and delivery proof not verified in the handoff snapshot. |
+| FCM physical delivery | Physical push receipt and token lifecycle not verified. Follow Architecture v1.0.1: direct post-commit best-effort attempt only; no queue/worker/scheduled retry. |
+| Hosting | Render Free recorded as a testing candidate; PythonAnywhere Free as fallback. Verify cold starts and operational constraints with evidence. |
+| Offline implementation | Drift schema/migrations, SQLCipher/Keystore integration, account isolation, refresh, drafts, conflicts, and device tests require implementation/verification. |
+| Performance and device regression | 25-user performance evidence and Android physical-device/network regression were not evidenced in the handoff snapshot. |
+| Repository baseline | README v1.2 says repository setup/connection was not part of producing the handoff pack. Inspect the current repository; do not assume it remains empty. Repository baseline is included in WBS `SH-BE-01` (Owner: Fahd). |
+
+The existence of handoff documents does not prove tests, integrations, deployments, releases, or MVP acceptance. Require current evidence. Planning target dates are not completion evidence.
+
+## 7. Execution sequence and gates
+
+Follow the latest Handoff and Task Board for the actual task order and dependency graph. Do not infer order from filenames, WBS numbering, or target dates alone.
+
+Before starting a task:
+
+1. Confirm its WBS ID and single human Owner.
+2. Confirm predecessor tasks and mandatory gates using current evidence, not dates or informal claims.
+3. Confirm required contracts, test environments, credentials, and external-service proofs are available.
+4. If a prerequisite is incomplete, report the blocker against the relevant WBS ID/gate. Do not bypass it or mark it complete by assumption.
+
+The Task Board is the execution register. Do not create competing task status or ownership records in agent-context files.
+
+## 8. Context framework map
+
+The shared framework is organized as follows. Files not yet present are planned locations, not existing instructions; create them only as part of the framework work.
+
+- `/AGENTS.md` — repository-wide agent operating rules.
+- `docs/agent/START_HERE.md` — this entry point and project reference map.
+- `docs/agent/PROJECT_CONTEXT.md` — concise product and system overview.
+- `docs/agent/DOCUMENT_AUTHORITY.md` — detailed source hierarchy and conflict examples.
+- `docs/agent/ARCHITECTURE_GUARDRAILS.md` — maintainable technical invariants extracted from Architecture v1.0.1.
+- `docs/agent/ENGINEERING_STANDARDS.md` — language/framework/code/test/security conventions.
+- `docs/agent/EXECUTION_WORKFLOW.md` — task workflow, branch/PR, and handoff protocol.
+- `docs/agent/QUALITY_GATES.md` — acceptance and evidence requirements by gate.
+- `docs/agent/OPEN_DECISIONS.md` — decision register with owner, status, and decision evidence.
+- `docs/agent/modules/*.md` — module-specific context.
+- `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item.
+- `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
+
+Keep the shared core identical for all team members. Give each Agent the shared core plus only the applicable module and task context. Update derived context when an authoritative source changes; record the source/version used. Never allow derived context to become a competing source of truth.
