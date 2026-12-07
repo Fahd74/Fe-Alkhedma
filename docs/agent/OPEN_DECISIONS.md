@@ -30,6 +30,10 @@
 - This file cannot approve a new product/architecture decision, reassign a WBS task, or mark a task complete.
 - A completed PoC closes only the specific validation it covers; it does not automatically close other tasks or release gates.
 
+### 1.3 Locked MVP constraint — not an open decision
+
+**Firebase Spark only. No Firebase Blaze, Firebase Billing account, or required paid Firebase dependency is permitted for the MVP.** The handoff and Scope Baseline treat this as a fixed constraint, not an unresolved option. If a proposed service or feature requires a paid Firebase tier, do not enable it; stop and propose a compliant alternative for human approval.
+
 ## 2. OPEN — Project Owner decision
 
 ### DEC-01 — Logout retain-vs-clear policy for encrypted local cache and drafts
