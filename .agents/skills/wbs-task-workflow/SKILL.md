@@ -76,6 +76,9 @@ Before editing:
 4. Confirm the task is sufficiently specified and within its approved scope.
 
 Before the first implementation edit:
+- On the first Execute task for this member and Agent/GitHub authentication route, complete `docs/agent/GITHUB_AGENT_PERMISSIONS_CHECK.md`. Run the read-only checks yourself when the Agent has an authorized terminal or connector; if execution requires human approval, ask the member to approve the exact commands. Test the same GitHub route that will perform later push and PR operations. Do not assume Antigravity, Codex, OpenCode, CLI, and connector credentials are interchangeable.
+- Record the non-secret identity, route, repository permission, default branch, and preflight result in the runtime Task Execution Brief. Do not ask for or expose tokens.
+- If preflight is blocked, do not begin implementation unless a human explicitly authorizes code-only work with PR handoff blocked.
 - Confirm the working tree is clean; preserve and report any pre-existing changes rather than overwriting, resetting, cleaning, or automatically stashing them.
 - Fetch the latest canonical remote state, fast-forward local `main` only, and create/resume `task/<WBS-ID>-<short-slug>` from the latest base. Follow the exact synchronization procedure in `AGENTS.md` and `docs/agent/EXECUTION_WORKFLOW.md`.
 - If the local branch diverges, the task branch belongs to another contributor, or synchronization causes conflicts, stop and request safe human resolution.
@@ -101,7 +104,8 @@ Then:
 
 After the implementation, verification, and final diff review:
 
-1. Fetch the latest canonical remote and merge the latest `origin/main` into the task branch. Stop for human help on ambiguous or contract/security-sensitive conflicts; do not force-push.
+1. For the first real task using this member/authentication route, verify operational write capability through the actual WBS handoff; do not create a dummy PR. Record push, PR creation, and Fahd74 review-request results separately from the read-only preflight.
+2. Fetch the latest canonical remote and merge the latest `origin/main` into the task branch. Stop for human help on ambiguous or contract/security-sensitive conflicts; do not force-push.
 2. Re-run affected checks after synchronization. Stage only files for this WBS and inspect the staged diff.
 3. Create a focused commit using `<type>(<WBS-ID>): <summary>`, then push the task branch.
 4. Open one PR targeting `main`, with the WBS ID in the title and a description covering Owner, scope, acceptance criteria, test commands/results, manual evidence, and limitations.
