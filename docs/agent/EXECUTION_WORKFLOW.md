@@ -5,7 +5,7 @@
 **Baseline date:** 08 December 2026  
 **Audience:** Human task Owners, Technical Lead, AI Agents and contributors.
 
-> This is an operational workflow derived from Task Board v1.2, Implementation Handoff v1.0.1, Architecture v1.0.1 and repository instructions. The Task Board remains the execution register. This document does not reassign Owners, create WBS tasks, change dependencies, or approve implementation.
+> This is the operational procedure for Agent execution. WBS records and task-level acceptance are read from [TASK_REGISTER.md](TASK_REGISTER.md); shared team rules and milestones from [GOVERNANCE.md](GOVERNANCE.md); quality evidence from [QUALITY_GATES.md](QUALITY_GATES.md); Offline details from [the Offline & Sync context](modules/cross-cutting/offline-and-sync.md); and Codex usage from [CODEX_PLAYBOOK.md](CODEX_PLAYBOOK.md). The original Task Board workbook is not an Agent workflow dependency. This document does not reassign Owners, create WBS tasks, change dependencies, or approve implementation.
 
 ## 1. Non-negotiable execution principles
 
@@ -16,7 +16,7 @@
 - No dependency or mandatory gate may be bypassed because of schedule pressure.
 - A target date passing is not proof that a task or dependency is complete.
 - Do not mark a task Done/Accepted based only on generated code, file existence, a commit, a build, or one successful command.
-- Use the current Task Board and actual evidence for status. Its v1.2 copy is a dated planning snapshot, not a live status service.
+- Use `TASK_REGISTER.md` for WBS records. Its status and planning dates are a dated snapshot unless explicitly updated through the approved process; verify actual artifacts and evidence before relying on status.
 
 ## 2. Agent entry and context loading
 
@@ -26,9 +26,9 @@ Before making project changes, the Agent must:
 2. Read `docs/agent/START_HERE.md`.
 3. Read `DOCUMENT_AUTHORITY.md` before resolving a requirements/scope/architecture interpretation or conflict.
 4. Read the relevant portions of `PROJECT_CONTEXT.md`, `ARCHITECTURE_GUARDRAILS.md`, and `ENGINEERING_STANDARDS.md`.
-5. Locate the current Task Board and identify the exact WBS ID and its single human Owner.
+5. Read `TASK_REGISTER.md`, locate the exact WBS ID, and identify its single human Owner.
 6. Read the exact WBS row and extract its task title, Owner, dependencies, deliverable, acceptance criteria, Definition of Done, start gate, Codex support, planning target date, and status.
-7. Inspect only the applicable Task Board supplements/sheets (for example Governance & Delivery Milestones, API, or Offline) needed to understand this task's constraints and gates.
+7. Read only applicable Markdown references: `GOVERNANCE.md` for shared rules/milestones; `QUALITY_GATES.md` for gate evidence; `modules/cross-cutting/offline-and-sync.md` for Offline behavior; `CODEX_PLAYBOOK.md` when using Codex; and relevant module/API contexts for capability details. Do not read spreadsheet tabs as workflow inputs.
 8. Read the relevant authoritative SRS, Scope Baseline, Architecture and applicable shared Agent guidance.
 9. Use `docs/agent/modules/README.md` to select only the Backend, Flutter and cross-cutting module contexts relevant to the task.
 10. Assemble the temporary task execution brief described in Section 2.1; do not search for or create a separate task-specific Markdown file.
@@ -39,12 +39,12 @@ For an informational question that does not change project files, answer from re
 
 ### 2.1 Build the task execution brief on demand
 
-Do not maintain a separate task-context file for each WBS item. The Task Board already contains the task register, and the reusable module/shared contexts already contain the knowledge that applies across tasks. Combine the relevant pieces when work begins.
+Do not maintain a separate task-context file for each WBS item. `TASK_REGISTER.md` already contains the complete task register, while the reusable governance, quality, cross-cutting and module contexts contain the shared knowledge that applies across tasks. Combine the relevant pieces when work begins.
 
 For the selected WBS task, create a concise brief in the current Agent prompt/session using this sequence:
 
-1. **Extract the task record.** Use the current Task Board row as-is for WBS ID, title, workstream, single human Owner, dependencies, deliverable, acceptance criteria, Definition of Done, start gate, status, and Codex-support guidance. Record the target date as a planning target only.
-2. **Read relevant Task Board supplements.** Inspect other sheets/sections only when applicable—for example Governance & Delivery Milestones for shared gates, API details for contract work, or Offline & Sync details for offline tasks. Do not load or reproduce every sheet for every task.
+1. **Extract the task record.** Use the exact WBS record in `TASK_REGISTER.md` for WBS ID, title, workstream, single human Owner, dependencies, deliverable, acceptance criteria, Definition of Done, start gate, status, and Codex-support guidance. Record target dates as planning targets only.
+2. **Read relevant Markdown references selectively.** Consult `GOVERNANCE.md` for shared governance/milestones; `QUALITY_GATES.md` for entry/exit evidence; the Offline & Sync module context for local persistence/drafts/conflicts; `CODEX_PLAYBOOK.md` for Codex work; and the relevant module contexts for API/capability details. Do not load unrelated references.
 3. **Select reusable module knowledge.** Use `docs/agent/modules/README.md` to choose the relevant Backend module(s), Flutter feature(s), and cross-cutting context(s). A task may need multiple contexts; load only those that materially apply.
 4. **Apply authoritative rules.** Read the relevant SRS and Scope Baseline sections for behavior/scope, Architecture sections for technical design, and the relevant Open Decisions, Engineering Standards, Execution Workflow, and Quality Gates entries.
 5. **Check dependencies and gates.** Verify predecessor completion and required evidence from actual artifacts/status, not a target date, assumption, or informal statement.
@@ -57,9 +57,9 @@ For the selected WBS task, create a concise brief in the current Agent prompt/se
    - Open decisions, unverified assumptions, blockers, and approval needs.
    - Intended inspection areas, implementation sequence, tests, and evidence for handoff.
 
-**Do not persist or duplicate it as another project file.** It is working context for the active execution only. The Task Board remains authoritative for all task-record fields; canonical project documents remain authoritative for requirements, scope and architecture; module contexts remain reusable guidance. The generated brief cannot approve a decision, alter task scope, reassign an Owner, change dependencies, or accept a task.
+**Do not persist or duplicate it as another project file.** It is working context for the active execution only. `TASK_REGISTER.md` is authoritative for Agent-facing WBS task-record fields; `GOVERNANCE.md` controls shared team execution rules; canonical SRS/Scope/Architecture documents remain authoritative for requirements, scope and technical design; module contexts remain reusable guidance. The generated brief cannot approve a decision, alter task scope, reassign an Owner, change dependencies, or accept a task.
 
-If the Task Board row or a required source is incomplete, inconsistent, or unavailable, report the exact missing information and stop only the affected work. Never invent acceptance criteria, contracts, technical behavior, dependencies, or status. Rebuild the brief when the Task Board, approved project sources, task assignment, or dependency evidence changes.
+If a task record or required source is incomplete, inconsistent, or unavailable, report the exact missing information and stop only the affected work. Never invent acceptance criteria, contracts, technical behavior, dependencies, or status. Rebuild the brief when `TASK_REGISTER.md`, approved project sources, task assignment, or dependency evidence changes.
 
 ## 3. Task readiness / pre-flight
 
@@ -77,7 +77,7 @@ A task is ready to start only when the Agent/Owner can identify:
 
 ### 3.1 Dependency verification
 
-Read the Task Board dependency column, then verify each predecessor with current evidence:
+Read the Dependencies field in `TASK_REGISTER.md`, then verify each predecessor with current evidence:
 
 - Do not infer completion from a date or dashboard target.
 - Do not infer completion from a teammate's informal statement if the task's evidence is missing.
@@ -152,12 +152,12 @@ Before handoff:
 
 ### Stage 6 — Human review and acceptance
 
-- The task Owner reviews the work and evidence against the Task Board acceptance criteria.
+- The task Owner reviews the work and evidence against the `TASK_REGISTER.md` acceptance criteria.
 - The Owner resolves findings, reruns affected checks and records the evidence.
 - Fahd reviews cross-module/security changes and performs the Technical Lead/final review responsibilities in the Handoff.
 - Only the named human Owner and required reviewer can accept the task.
 - Do not self-approve or mark a task Done/Accepted on behalf of its Owner.
-- Update the Task Board only through the project's agreed human ownership/status process and only when evidence supports the change.
+- Update `TASK_REGISTER.md` only through the approved human ownership/status process and only when evidence supports the change.
 
 ## 5. Branch, commit and pull-request discipline
 
@@ -178,7 +178,7 @@ The Project Owner has explicitly delegated direct creation and maintenance of `/
 This exception is only for Agent Context Framework files. It does **not** authorize:
 
 - Application/backend code or tests outside the framework.
-- Changes to canonical SRS, Scope Baseline, Architecture, Task Board, Handoff or README sources.
+- Changes to canonical SRS, Scope Baseline, Architecture, `TASK_REGISTER.md`, `GOVERNANCE.md`, Handoff or README sources.
 - Data migrations, secrets/configuration changes, production operations or deployments.
 - Destructive repository operations, force pushes, branch protection changes or unrelated administration.
 
@@ -220,7 +220,7 @@ Do not use vague labels such as "blocked by backend" without identifying the exa
 
 ## 8. Mandatory project gates
 
-Follow the exact dependency graph and criteria in Task Board v1.2 and Architecture v1.0.1. Major gates include:
+Follow the exact dependency graph and task criteria in `TASK_REGISTER.md`, shared milestone/ownership rules in `GOVERNANCE.md`, and technical evidence in Architecture v1.0.1 / `QUALITY_GATES.md`. Major gates include:
 
 | Gate | Minimum expected evidence |
 |---|---|
@@ -272,7 +272,7 @@ Use exact statuses; do not claim Verified when evidence is partial. The Agent ca
 
 ## 10. Release and handoff discipline
 
-A usable MVP handoff is not merely a successful APK build. Follow the Task Board/Handoff for the current release checklist. The v1.2 handoff pack describes the intended package as including:
+A usable MVP handoff is not merely a successful APK build. Follow `TASK_REGISTER.md`, `GOVERNANCE.md`, `QUALITY_GATES.md` and the Handoff for the release checklist. The v1.2 handoff pack describes the intended package as including:
 
 - Android APK and build/version identifier.
 - Reachable test Backend, environment details and health check.
@@ -291,6 +291,9 @@ Do not deploy a Release Candidate before required system-test results are record
 - [`DOCUMENT_AUTHORITY.md`](DOCUMENT_AUTHORITY.md) — source authority and conflict handling.
 - [`ARCHITECTURE_GUARDRAILS.md`](ARCHITECTURE_GUARDRAILS.md) — technical invariants.
 - [`ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md) — implementation and verification standards.
-- `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled` — WBS owners, dependencies, deliverables, gates and acceptance criteria.
+- [`TASK_REGISTER.md`](TASK_REGISTER.md) — Agent-facing WBS records, Owners, dependencies, deliverables, task-level acceptance criteria, start gates and planning dates.
+- [`GOVERNANCE.md`](GOVERNANCE.md) — team ownership rules, sprint/capacity assumptions, start rules and delivery milestones.
+- [`CODEX_PLAYBOOK.md`](CODEX_PLAYBOOK.md) — Codex capabilities, limits, reusable prompts and human verification boundaries.
+- [`modules/cross-cutting/offline-and-sync.md`](modules/cross-cutting/offline-and-sync.md) — Offline architecture, local persistence, cache, drafts and conflicts.
 - `Home_Services_Marketplace_Implementation_Handoff_v1.0.1` — execution sequence, owner/reviewer rules and release acceptance.
 - `Home_Services_Marketplace_System_Architecture_Design_v1.0.1_EN` — current technical design baseline.
