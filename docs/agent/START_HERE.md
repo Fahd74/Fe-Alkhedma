@@ -176,7 +176,6 @@ The shared framework is organized as follows. All ten Backend and all six cross-
 - [`flutter/reviews.md`](modules/flutter/reviews.md) — Customer Review after completion, one immutable Provider reply, and rating display.
 - [`flutter/notifications.md`](modules/flutter/notifications.md) — Post-login Android permission, device-token lifecycle and authorized push routing.
 - Additional backend, Flutter, and cross-cutting context files — load only when present and relevant to the task.
-- [docs/agent/tasks/SH-BE-01.md](tasks/SH-BE-01.md) — SH-BE-01 repository baseline and Flask Backend foundation execution guide.
 - **Task execution brief (runtime only):** assembled from the current Task Board row, relevant supplemental sheets, applicable module contexts, authoritative sources, and required quality gates. It is working context, not a separate maintained file or source of truth.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
 
