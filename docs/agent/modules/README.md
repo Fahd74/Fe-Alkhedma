@@ -85,7 +85,21 @@ Load these when a task crosses several features or changes a shared integration.
 - A module may be touched by multiple WBS tasks with different Owners. The Agent must identify the task's actual Owner from the current Task Board every time.
 - A single WBS task may require multiple module contexts. Loading a module file does not authorize work outside the assigned task.
 
-## 6. Required structure for each module context
+## 6. Task-specific contexts
+
+Task-specific contexts live in the adjacent `docs/agent/tasks/` directory. They turn one verified WBS assignment into a focused execution guide and must be used only for that exact task.
+
+| Context file | WBS task | Load when |
+|---|---|---|
+| [tasks/SH-BE-01.md](../tasks/SH-BE-01.md) | SH-BE-01 — Repository baseline & Flask Backend foundation. | Verifying or establishing the repository baseline and minimal Flask Modular Monolith skeleton. |
+
+Rules:
+- The current Task Board remains the source of truth for task identity, human Owner, dependencies, deliverable, acceptance criteria, Definition of Done, start gate, target date, and status.
+- Load only the task context matching the assigned WBS ID. Do not treat another task's guidance as permission to expand scope.
+- A task context is derived guidance. It cannot freeze an API, schema, architecture, security rule, or product requirement that the canonical sources leave open.
+- Not every WBS item automatically needs its own file. Add task contexts when they provide material value for complex, high-risk, dependency-heavy, or cross-cutting work.
+
+## 7. Required structure for each module context
 
 Every future module/feature context should use this structure. Omit sections that genuinely do not apply rather than filling them with assumptions.
 
@@ -104,7 +118,7 @@ Every future module/feature context should use this structure. Omit sections tha
 13. **Open items:** explicit open decisions, unverified PoCs, missing contracts and required human decision.
 14. **Change traceability:** canonical source/version/sections used.
 
-## 7. Authoring and maintenance rules
+## 8. Authoring and maintenance rules
 
 - Use the canonical module/domain name from Architecture v1.0.1; do not invent a new owner boundary.
 - Keep a module context focused and concise. Link to the SRS/Architecture/Task Board instead of copying large sections.
@@ -116,7 +130,7 @@ Every future module/feature context should use this structure. Omit sections tha
 - If there is a conflict, follow [DOCUMENT_AUTHORITY.md](../DOCUMENT_AUTHORITY.md) and stop the affected work until resolved.
 - Shared module contexts must be identical for all team members; team-specific task prompts belong in `tasks/` or `team/` only where useful.
 
-## 8. Suggested file creation sequence
+## 9. Suggested file creation sequence
 
 Create contexts in dependency/value order, not alphabetically:
 
@@ -132,11 +146,11 @@ Create contexts in dependency/value order, not alphabetically:
 10. **Available:** Flutter Authentication & Onboarding; Customer Profile; Provider Setup; Discovery; Booking & Negotiation.
 11. **Available:** all eight Flutter feature contexts are present and linked above.
 
-No Flutter feature context remains in the planned list; the Agent must still follow current Task Board ownership, dependencies and implementation gates.
+No Flutter feature context remains in the planned list; the Agent must still follow current Task Board ownership, dependencies and implementation gates. Task-specific contexts are a separate layer and are indexed in Section 6 above.
 
 This is a documentation order only. Actual implementation start order is controlled by Task Board dependencies and gates, not this list.
 
-## 9. Source references
+## 10. Source references
 
 - Architecture v1.0.1 EN: Sections 5, 7–10 and Appendices.
 - SRS v2.1: product behavior and requirements by feature.
