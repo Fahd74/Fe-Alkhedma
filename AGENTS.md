@@ -16,7 +16,8 @@ Before making project implementation or repository changes:
 3. Identify the exact WBS ID and its single human Owner in `docs/agent/TASK_REGISTER.md`.
 4. Read the task's dependencies, deliverables, acceptance criteria, and applicable gates.
 5. Read the relevant sections of the authoritative project references identified in START_HERE.md.
-6. Inspect the current repository, existing code, tests, configuration, and Git state before proposing or making changes.
+6. For an Execute request, complete the repository synchronization and task-branch preflight in Section 6 before implementation edits. Understand and Plan requests remain read-only and do not create branches.
+7. Inspect the current repository, existing code, tests, configuration, and Git state before proposing or making changes.
 
 Load only the shared and module-specific context needed for the assigned work. Build a concise task execution brief on demand from the exact `docs/agent/TASK_REGISTER.md` record, applicable `GOVERNANCE.md` rules, `QUALITY_GATES.md`, `CODEX_PLAYBOOK.md` when Codex is used, relevant module contexts (including Offline & Sync when applicable), and authoritative project sources. Do not read spreadsheet tabs as Agent workflow inputs and do not create a separate task-context file for each WBS item. Do not assume that a referenced document is available merely because its filename is listed. If an authoritative source or required task detail is unavailable, report the exact missing item and do not invent its content.
 
@@ -151,16 +152,20 @@ These are high-impact reminders, not a replacement for the SRS, Scope Baseline, 
 
 ## 6. Execution protocol
 
-For each implementation task:
+For each WBS implementation task, follow this order:
 
-1. **Understand:** Identify the expected outcome, boundaries, affected module(s), human Owner, and acceptance criteria.
-2. **Check dependencies:** Verify predecessor WBS tasks and mandatory gates using `docs/agent/TASK_REGISTER.md` and actual evidence. A target date passing does not mean a dependency is complete.
-3. **Inspect:** Review relevant source files, existing patterns, tests, configuration, and current Git state.
-4. **Plan:** For non-trivial work, prepare a concise plan with intended files/components, implementation steps, risks, and tests. Proceed when the task is sufficiently specified and within approved scope. Pause only for a real blocker, unresolved decision, missing authorization, or failed prerequisite gate.
-5. **Implement:** Keep changes inside the assigned task and module boundaries. Follow the repository's established branch/PR convention. Do not commit ordinary feature implementation directly to the default branch.
-6. **Verify:** Run relevant tests and checks. Inspect test assertions, setup, environment, and results. Distinguish automated evidence from manual/device verification.
-7. **Review:** Inspect the final diff for scope creep, security/privacy issues, accidental secrets, generated-file noise, and regressions.
-8. **Report:** Provide the WBS ID, human Owner, changed files, commands/tests and exact outcomes, evidence, limitations, unresolved decisions, and gate/dependency impact.
+1. **Synchronize before implementation:** Start from a clean working tree. Inspect the current branch and remotes, fetch the latest canonical remote state, fast-forward the local default branch (`main`) without rewriting history, then create or safely resume the dedicated task branch defined in Section 7. Never discard, overwrite, or automatically stash another contributor's changes. If the working tree is dirty, the branch has diverged, or synchronization produces conflicts, preserve the work and stop for human resolution.
+2. **Understand:** Identify the expected outcome, boundaries, affected module(s), human Owner, and acceptance criteria.
+3. **Check dependencies:** Verify predecessor WBS tasks and mandatory gates using `docs/agent/TASK_REGISTER.md` and actual evidence. A target date passing does not mean a dependency is complete.
+4. **Inspect:** Review relevant source files, existing patterns, tests, configuration, and current Git state on the task branch.
+5. **Plan:** For non-trivial work, prepare a concise plan with intended files/components, implementation steps, risks, and tests. Proceed when the task is sufficiently specified and within approved scope. Pause only for a real blocker, unresolved decision, missing authorization, or failed prerequisite gate.
+6. **Implement:** Keep changes inside the assigned task and module boundaries. Use one dedicated branch per WBS task; do not commit ordinary feature implementation directly to `main`.
+7. **Verify:** Run relevant tests and checks. Inspect test assertions, setup, environment, and results. Distinguish automated evidence from manual/device verification.
+8. **Review:** Inspect the final diff for scope creep, security/privacy issues, accidental secrets, generated-file noise, and regressions.
+9. **Commit and open a PR:** Re-fetch the canonical remote, bring the latest `main` into the task branch without force-pushing, rerun affected checks, stage only task files, inspect the staged diff, create a focused commit, push the task branch, and open one PR targeting `main`. Request GitHub reviewer `Fahd74` on every WBS task PR. Follow Section 7 and `docs/agent/EXECUTION_WORKFLOW.md`. If the GitHub/CLI permissions or reviewer request are unavailable, report the exact blocker; never claim a PR or review request exists when it does not.
+10. **Report:** Provide the WBS ID, human Owner, branch, commit SHA, PR URL and requested reviewer, changed files, commands/tests and exact outcomes, evidence, limitations, unresolved decisions, and gate/dependency impact.
+
+A PR is a review handoff, not task acceptance. Do not approve, merge, close, or enable auto-merge on your own. Leave the PR open for Fahd's review. If Fahd is the PR author and GitHub will not allow self-review, request a Project Owner-designated alternate human reviewer rather than substituting one silently.
 
 Do not bypass a dependency or mandatory gate. Report blockers against the exact WBS ID or gate and state what evidence is missing.
 
@@ -168,8 +173,13 @@ Do not bypass a dependency or mandatory gate. Report blockers against the exact 
 
 - Inspect before creating: do not duplicate an existing file, module, configuration, workflow, or convention.
 - Preserve unrelated changes. Never overwrite work merely because it differs from the Agent's expectation.
-- Do not invent a branch naming convention or PR requirement if the repository has not established one; report that repository setup convention as a prerequisite under the responsible WBS task.
-- Keep commits focused and messages descriptive.
+- For every WBS implementation task, create or safely resume one dedicated branch using `task/<WBS-ID>-<short-slug>` (example: `task/SH-DS-01-design-system`). If that branch belongs to another contributor or already contains another active effort, do not reuse it; coordinate a unique suffix with the Owner.
+- The repository default branch is `main`. Synchronize from the canonical remote before implementation and again before opening the PR. Use fast-forward-only updates for local `main`; merge the latest `origin/main` into the task branch before PR. Do not use destructive resets, automatic stashing, or force-push to resolve divergence or conflicts.
+- Use focused commit messages in the form `<type>(<WBS-ID>): <summary>` (for example, `feat(SH-DS-01): implement shared Flutter theme`). Stage only task-related files and inspect the staged diff before committing.
+- Open one Pull Request per WBS task, targeting `main`. Request GitHub reviewer `Fahd74` on every WBS task PR. Include the WBS ID, Owner, scope summary, acceptance-criteria mapping, checks/results, manual evidence, and outstanding limitations in the PR description.
+- Do not merge, approve, close, or enable auto-merge on a task PR as the implementing Agent/contributor. Leave it open for the requested human review. If `Fahd74` authored the PR and GitHub will not allow self-review, ask the Project Owner to designate an alternate human reviewer.
+- If GitHub CLI/integration access, push permission, or reviewer-request permission is unavailable, report the precise blocker and the incomplete delivery step. Do not claim the branch was pushed, PR opened, or reviewer requested without confirming it.
+- Keep the Agent Context Framework maintenance exception below separate; ordinary WBS implementation must follow the task-branch and PR process.
 - Do not commit generated build artifacts, local caches, IDE state, temporary files, secrets, or machine-specific configuration unless explicitly required by an approved task.
 - Keep agent-context files concise and navigational. Reference source documents instead of copying large sections into multiple places.
 
@@ -216,6 +226,8 @@ At the end of a task, report:
 - **Not tested / limitations**
 - **Open decisions / blockers**
 - **Dependency or gate impact**
+- **Branch / commit:** task branch name and commit SHA.
+- **Pull Request:** URL, base branch, and requested reviewer (`Fahd74` or approved alternate).
 - **Human review required:** yes/no, with reason
 
 The Agent assists the human Owner. It does not own a WBS task, approve its own output, or independently authorize a scope, architecture, API, data, or security change.
