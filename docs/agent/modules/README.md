@@ -80,9 +80,9 @@ Load these when a task crosses several features or changes a shared integration.
 
 ## 5. WBS and Owner lookup
 
-- Task identity, single human Owner, dependencies, deliverables, acceptance criteria, Definition of Done, start gate and status belong to the `TASK_REGISTER.md`.
+- Task identity, single human Owner, dependencies, deliverables, acceptance criteria, Definition of Done, start gate and status belong to `TASK_REGISTER.md`.
 - Never copy a WBS assignment or Owner into this index as an alternative source of truth.
-- A module may be touched by multiple WBS tasks with different Owners. The Agent must identify the task's actual Owner from the `TASK_REGISTER.md` every time.
+- A module may be touched by multiple WBS tasks with different Owners. The Agent must identify the task's actual Owner from `TASK_REGISTER.md` every time.
 - A single WBS task may require multiple module contexts. Loading a module file does not authorize work outside the assigned task.
 
 ## 6. Task execution context — assembled on demand
@@ -91,7 +91,7 @@ The framework does **not** maintain a separate context file for every WBS task. 
 
 For each assigned WBS item:
 
-1. Read its exact row in the `TASK_REGISTER.md`. Extract the WBS ID, task title, single human Owner, dependencies, deliverables, acceptance criteria, Definition of Done, start gate, and status. Treat target dates as planning information, not completion evidence.
+1. Read its exact record in `TASK_REGISTER.md`. Extract the WBS ID, task title, single human Owner, dependencies, deliverables, acceptance criteria, Definition of Done, start gate, and status. Treat target dates as planning information, not completion evidence.
 2. Consult only relevant Markdown references: `GOVERNANCE.md` for shared rules/milestones; `QUALITY_GATES.md` for gate evidence; `CODEX_PLAYBOOK.md` for Codex assistance; the Offline & Sync cross-cutting context for cache/draft/conflict behavior; and API/capability module contexts as applicable.
 3. Use the module index to select only the Backend, Flutter, and cross-cutting contexts required by that task.
 4. Consult the relevant SRS, MVP Scope Baseline, Architecture, Open Decisions, Engineering Standards, and Quality Gates sections.
