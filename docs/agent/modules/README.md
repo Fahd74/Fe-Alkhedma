@@ -65,7 +65,7 @@ Flutter feature names follow Architecture v1.0.1 Section 5.2. They are UI/applic
 | `flutter/reviews.md` | Customer review form and Provider reply. | Review eligibility/publishing, immutable review display and replies. |
 | `flutter/notifications.md` | Post-login permission UX, device-token registration and push receipt/navigation. | FCM client registration, permission states and notification handling. |
 
-## 4. Planned cross-cutting contexts
+## 4. Cross-cutting contexts
 
 Load these when a task crosses several features or changes a shared integration. These contexts do not own the business rules of consuming Domains.
 
@@ -73,9 +73,9 @@ Load these when a task crosses several features or changes a shared integration.
 |---|---|---|
 | [cross-cutting/api-client-and-contracts.md](cross-cutting/api-client-and-contracts.md) | API client, token attachment, common envelopes, errors, pagination, Idempotency-Key and expectedVersion. | Flutter/Backend contract, networking, retries, error mapping or OpenAPI changes. |
 | [cross-cutting/firebase-and-security.md](cross-cutting/firebase-and-security.md) | Firebase Auth, Firestore permitted reads, Rules, Emulator and Backend authorization. | Identity, direct Firestore access, Security Rules, private data or token validation. |
-| `cross-cutting/media-and-storage.md` | Flutter compression, Backend validation, MediaAsset, signed URLs and Supabase Storage. | Profile/Booking/Clarification images, storage permissions or file lifecycle. |
-| `cross-cutting/offline-and-sync.md` | Drift, SQLCipher, Android Keystore, cache TTL/refresh, drafts, owner_uid isolation and 409 conflict review. | Any local persistence, offline screen, draft, account switch, synchronization or mutation retry behavior. |
-| `cross-cutting/design-system-and-localization.md` | Figma implementation, tokens, reusable UI, Arabic RTL and localization. | Shared widgets, theme, layouts, localization, accessibility or design-system changes. |
+| [cross-cutting/media-and-storage.md](cross-cutting/media-and-storage.md) | Flutter compression, Backend validation, MediaAsset, signed URLs and Supabase Storage. | Profile/Booking/Clarification images, storage permissions or file lifecycle. |
+| [cross-cutting/offline-and-sync.md](cross-cutting/offline-and-sync.md) | Drift, SQLCipher, Android Keystore, cache TTL/refresh, drafts, owner_uid isolation and 409 conflict review. | Any local persistence, offline screen, draft, account switch, synchronization or mutation retry behavior. |
+| [cross-cutting/design-system-and-localization.md](cross-cutting/design-system-and-localization.md) | Figma implementation, tokens, reusable UI, Arabic RTL and localization. | Shared widgets, theme, layouts, localization, accessibility or design-system changes. |
 | `cross-cutting/testing-and-observability.md` | Test pyramid, logs, error evidence, test environment and quality-gate outputs. | Shared test infrastructure, E2E, performance, logging or cross-module QA. |
 
 ## 5. WBS and Owner lookup
@@ -127,8 +127,9 @@ Create contexts in dependency/value order, not alphabetically:
 5. **Available:** Chat; Shared Media; Notifications.
 6. **Available:** Reviews & Ratings.
 7. **Available:** Cross-cutting API Client & Contracts; Firebase & Security.
-8. Remaining cross-cutting contexts: Offline/Sync, Media, Design System, Testing.
-9. Flutter feature contexts, aligned with the actual WBS and Figma screens.
+8. **Available:** Offline & Sync; Media & Storage; Design System & Localization.
+9. Remaining cross-cutting context: Testing & Observability.
+10. Flutter feature contexts, aligned with the actual WBS and Figma screens.
 
 This is a documentation order only. Actual implementation start order is controlled by Task Board dependencies and gates, not this list.
 
