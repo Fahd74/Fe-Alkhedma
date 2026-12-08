@@ -5,7 +5,7 @@
 **Baseline date:** 08 December 2026  
 **Applies to:** Flutter Android, Flask Backend, Firebase/Firestore integration, local persistence, tests, and supporting engineering artifacts.
 
-> These are project-level engineering rules derived from the current SRS, Architecture, Task Board, and Handoff. They do not set unapproved library versions, naming conventions, API fields, database fields, or code style rules. Inspect the repository's actual toolchain and existing conventions before choosing implementation details.
+> These are project-level engineering rules derived from the current SRS, Architecture, `TASK_REGISTER.md`, `GOVERNANCE.md`, the Offline & Sync module context, and Handoff. They do not set unapproved library versions, naming conventions, API fields, database fields, or code style rules. Inspect the repository's actual toolchain and existing conventions before choosing implementation details.
 
 ## 1. Engineering principles
 
@@ -15,7 +15,7 @@
 4. Keep UI presentation separate from application orchestration and data/integration concerns.
 5. Treat client validation as user-experience assistance, never as the security or business authority.
 6. Make important behavior testable, deterministic, and observable without logging secrets or protected data.
-7. Do not mark implementation complete without the tests and evidence required by the Task Board and quality gates.
+7. Do not mark implementation complete without the tests and evidence required by the `TASK_REGISTER.md` and `QUALITY_GATES.md`.
 8. Do not add dependencies or services that introduce Firebase Blaze, Billing, or another paid dependency into the MVP.
 
 ## 2. Repository and toolchain discipline
@@ -139,7 +139,7 @@ Follow the Architecture v1.0.1 client structure:
 - Never return private Booking or account data to an unauthorized caller. Do not expose protected-resource existence through an alternate error path.
 - Do not log request bodies indiscriminately. Redact access tokens, OTPs, passwords, secrets, full addresses and other protected values.
 
-The complete error catalogue, DTOs, pagination and per-capability request/response contracts are governed by SH-API-01 and related Task Board entries. If not frozen, report the missing contract rather than creating an incompatible local one.
+The complete error catalogue, DTOs, pagination and per-capability request/response contracts are governed by SH-API-01 and the related task records in `TASK_REGISTER.md`. If not frozen, report the missing contract rather than creating an incompatible local one.
 
 ## 7. Image and media handling
 
@@ -170,7 +170,7 @@ The complete error catalogue, DTOs, pagination and per-capability request/respon
 
 ## 9. Offline and local persistence standards
 
-- Use the approved Drift table/field/index baseline in Architecture v1.0.1 Section 22 and the Task Board Offline & Sync sheet.
+- Use the approved Drift table/field/index baseline in Architecture v1.0.1 Section 22 and the detailed execution guidance in [the Offline & Sync context](modules/cross-cutting/offline-and-sync.md).
 - SQLCipher with Android Keystore-protected key is selected/required. No plaintext fallback.
 - Each cached/draft row must be scoped to the authenticated `owner_uid`; different UIDs must never see one another's data.
 - Immediate in-memory/session isolation on logout/account switch is mandatory.
@@ -247,7 +247,7 @@ Always report the actual command and result; never claim a command passed if it 
 - Every implementation task must map to an exact WBS ID, single human Owner, and acceptance criteria.
 - For meaningful business behavior, link code/tests to the relevant SRS requirement and Architecture ownership boundary where practical.
 - Update API/OpenAPI/schema/design docs when the task is responsible for changing those artifacts; do not quietly update canonical project documents without explicit authorization.
-- Agent Context files are derived guidance and cannot create requirements or override the SRS, Scope Baseline, Architecture or Task Board.
+- Agent Context files are derived guidance and cannot create requirements or override the SRS, Scope Baseline, Architecture or `TASK_REGISTER.md`.
 - Keep comments focused on non-obvious rationale and invariants, not restatements of syntax.
 - Avoid copying large sections of source documents into code comments or multiple docs.
 
@@ -271,6 +271,9 @@ Always report the actual command and result; never claim a command passed if it 
 - Architecture v1.0.1 EN: Sections 3–10, 12–15, 18–22, and Testing Strategy & Quality Design.
 - SRS v2.1: requirements, NFRs, Booking, Media, Chat, Notifications, Reviews, and Offline rules.
 - MVP Scope Baseline v1.1: MVP inclusion/exclusion and no-billing constraints.
-- Task Board v1.2: WBS, acceptance criteria, Codex Playbook, Offline & Sync, Governance and task-specific requirements.
+- [`TASK_REGISTER.md`](TASK_REGISTER.md): WBS, Owners, dependencies, deliverables, acceptance criteria, start gates and planning targets.
+- [`GOVERNANCE.md`](GOVERNANCE.md): shared ownership, scheduling, start rules and milestones.
+- [`CODEX_PLAYBOOK.md`](CODEX_PLAYBOOK.md): Codex test/review capabilities and reusable prompts.
+- [`modules/cross-cutting/offline-and-sync.md`](modules/cross-cutting/offline-and-sync.md): Offline and synchronization design.
 - Implementation Handoff v1.0.1: quality gates, evidence, human ownership and release acceptance.
 - See [START_HERE.md](START_HERE.md), [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md), and [ARCHITECTURE_GUARDRAILS.md](ARCHITECTURE_GUARDRAILS.md).
