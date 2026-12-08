@@ -5,7 +5,7 @@
 **Baseline date:** 08 December 2026  
 **Audience:** Human task Owners, Technical Lead, AI Agents and contributors.
 
-> This is the operational procedure for Agent execution. WBS records and task-level acceptance are read from [TASK_REGISTER.md](TASK_REGISTER.md); shared team rules and milestones from [GOVERNANCE.md](GOVERNANCE.md); quality evidence from [QUALITY_GATES.md](QUALITY_GATES.md); Offline details from [the Offline & Sync context](modules/cross-cutting/offline-and-sync.md); and Codex usage from [CODEX_PLAYBOOK.md](CODEX_PLAYBOOK.md). The original Task Board workbook is not an Agent workflow dependency. This document does not reassign Owners, create WBS tasks, change dependencies, or approve implementation.
+> This is the operational procedure for Agent execution across Antigravity, Codex, OpenCode, and other coding Agents. The tool-agnostic GitHub identity and permission preflight is defined in [GITHUB_AGENT_PERMISSIONS_CHECK.md](GITHUB_AGENT_PERMISSIONS_CHECK.md). WBS records and task-level acceptance are read from [TASK_REGISTER.md](TASK_REGISTER.md); shared team rules and milestones from [GOVERNANCE.md](GOVERNANCE.md); quality evidence from [QUALITY_GATES.md](QUALITY_GATES.md); Offline details from [the Offline & Sync context](modules/cross-cutting/offline-and-sync.md); and Codex usage from [CODEX_PLAYBOOK.md](CODEX_PLAYBOOK.md). The original Task Board workbook is not an Agent workflow dependency. This document does not reassign Owners, create WBS tasks, change dependencies, or approve implementation.
 
 ## 1. Non-negotiable execution principles
 
@@ -85,7 +85,22 @@ Read the Dependencies field in `TASK_REGISTER.md`, then verify each predecessor 
 - Confirm the consuming integration gate has passed before integrating against it.
 - If blocked, report the exact dependency/gate and missing evidence. Work on independent tasks may continue if it does not depend on the blocked item.
 
-### 3.2 Repository synchronization and task-branch preparation
+### 3.2 GitHub Agent Permissions Check
+
+This preflight applies to the **first Execute task for each team member and each distinct Agent/GitHub authentication route**. Repeat it after an account, token, GitHub App, integration, platform, or repository-access change, and after any permission failure. Understand and Plan requests remain read-only.
+
+Follow [GITHUB_AGENT_PERMISSIONS_CHECK.md](GITHUB_AGENT_PERMISSIONS_CHECK.md). The procedure applies to Antigravity, Codex, OpenCode, or another Agent:
+
+1. Identify the exact GitHub CLI, native connector, GitHub App, or API route that will perform the eventual push and PR operations. Do not treat a separate local CLI login as proof of a platform connector's identity.
+2. When the Agent has an authorized terminal/tool, execute the read-only commands in the guide in their listed order. If the terminal/tool requires human approval, ask the member to approve the exact commands and explain that they inspect CLI availability, authentication identity, repository access, and the default branch only.
+3. For GitHub CLI, run `gh --version`, `gh auth status --active --hostname github.com`, `gh api user --jq .login`, and `gh repo view Fahd74/Fe-Alkhedma --json nameWithOwner,viewerPermission,defaultBranchRef --jq '{repository: .nameWithOwner, permission: .viewerPermission, defaultBranch: .defaultBranchRef.name}'` in that order.
+4. Confirm the intended user identity, repository `Fahd74/Fe-Alkhedma`, default branch `main`, and effective repository permission `WRITE`, `MAINTAIN`, or `ADMIN`. Confirm Fine-grained PAT / GitHub App permissions as described in the guide: Contents read/write, Pull requests read/write, Metadata read-only.
+5. If checks cannot run or required evidence is missing, ask the member to connect the correct account or grant the minimum repository-scoped permission. Never request or expose a token. Mark the preflight PARTIAL/BLOCKED and do not start implementation unless a human explicitly authorizes code-only work with PR handoff blocked.
+6. Record platform/auth route, login, repository permission, default branch, result and any non-secret error in the runtime Task Execution Brief. Do not store credentials in the repository.
+
+A read-only preflight is not proof of write success. Do not create a dummy PR or test branch. The first real WBS handoff must verify branch push, PR creation and the `Fahd74` review request using the actual Agent route; see Section 5.2 and the guide.
+
+### 3.3 Repository synchronization and task-branch preparation
 
 This procedure applies to **Execute** requests for WBS implementation tasks. Understand and Plan requests remain read-only and must not create branches or change Git state.
 
@@ -121,6 +136,7 @@ Proceed if the task is sufficiently specified, prerequisites pass, and the work 
 
 ### Stage 3 — Inspect and implement
 
+- Complete the GitHub Agent Permissions Check for the member/authentication route when required by Section 3.2, then synchronize the repository and prepare the task branch using Section 3.3 before the first implementation edit.
 - Inspect existing code and follow repository conventions.
 - Prefer a minimal cohesive change; avoid unrelated refactoring.
 - Keep changes scoped to the assigned WBS and module.
@@ -177,6 +193,7 @@ After implementation, verification and diff review:
 ### Stage 7 — Human review and acceptance
 
 - The task Owner reviews the implementation and evidence against the `TASK_REGISTER.md` acceptance criteria and responds to findings.
+- The first-task handoff records the read-only GitHub preflight result; successful push, PR creation, and Fahd74 reviewer request are recorded separately as operational verification.
 - Fahd (`Fahd74`) is the requested reviewer for every task PR. He performs the final review; cross-module and security-sensitive changes require particular scrutiny of module boundaries, contracts, authorization and privacy.
 - The Owner resolves review findings on the same task branch, pushes the fixes, reruns affected checks, and updates the PR. Do not create a second PR for the same WBS task unless the Owner explicitly directs it.
 - If Fahd authored the PR and GitHub will not allow self-review, request an alternate human reviewer designated by the Project Owner. Do not silently substitute a reviewer.
@@ -298,6 +315,8 @@ Manual / external verification:
 Open decisions / blockers:
 Dependency and gate impact:
 Security / privacy / no-billing review:
+GitHub Agent Permissions Check (platform / route / login / repo permission / result):
+First-task write verification (push / PR creation / Fahd74 review request):
 Branch / commit SHA:
 Pull Request URL (base: main):
 Requested GitHub reviewer (Fahd74):
@@ -330,6 +349,7 @@ Do not deploy a Release Candidate before required system-test results are record
 - [`ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md) — implementation and verification standards.
 - [`TASK_REGISTER.md`](TASK_REGISTER.md) — Agent-facing WBS records, Owners, dependencies, deliverables, task-level acceptance criteria, start gates and planning dates.
 - [`GOVERNANCE.md`](GOVERNANCE.md) — team ownership rules, sprint/capacity assumptions, start rules and delivery milestones.
+- [`GITHUB_AGENT_PERMISSIONS_CHECK.md`](GITHUB_AGENT_PERMISSIONS_CHECK.md) — tool-agnostic first-task GitHub identity, access, permission and operational verification procedure.
 - [`CODEX_PLAYBOOK.md`](CODEX_PLAYBOOK.md) — Codex capabilities, limits, reusable prompts and human verification boundaries.
 - [`modules/cross-cutting/offline-and-sync.md`](modules/cross-cutting/offline-and-sync.md) — Offline architecture, local persistence, cache, drafts and conflicts.
 - `Home_Services_Marketplace_Implementation_Handoff_v1.0.1` — execution sequence, owner/reviewer rules and release acceptance.
