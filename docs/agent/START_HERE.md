@@ -138,7 +138,7 @@ The Task Board is the execution register. Do not create competing task status or
 
 ## 8. Context framework map
 
-The shared framework is organized as follows. All ten Backend and all six cross-cutting contexts listed below are present. The Authentication & Onboarding and Customer Profile Flutter contexts are also available; the remaining six of the eight Flutter feature contexts are planned.
+The shared framework is organized as follows. All ten Backend and all six cross-cutting contexts listed below are present. The Authentication & Onboarding, Customer Profile, Provider Setup, Discovery, and Booking & Negotiation Flutter contexts are also available; the remaining three of the eight Flutter feature contexts are planned.
 
 - `/AGENTS.md` — repository-wide agent operating rules.
 - `docs/agent/START_HERE.md` — this entry point and project reference map.
@@ -168,6 +168,9 @@ The shared framework is organized as follows. All ten Backend and all six cross-
 - [`cross-cutting/testing-and-observability.md`](modules/cross-cutting/testing-and-observability.md) — Test pyramid, Firebase Emulator strategy, performance verification, structured logs, health checks, and quality evidence.
 - [`flutter/authentication-and-onboarding.md`](modules/flutter/authentication-and-onboarding.md) — Flutter registration, email OTP verification, email/password sign-in and password recovery.
 - [`flutter/customer-profile.md`](modules/flutter/customer-profile.md) — Customer profile, default address, privacy, profile media and offline boundaries.
+- [`flutter/provider-setup.md`](modules/flutter/provider-setup.md) — Provider profile, single service, coverage governorates and recurring weekly schedule.
+- [`flutter/discovery.md`](modules/flutter/discovery.md) — Read-only Provider discovery, Governorate/category filters, sorting, pagination and Provider Details.
+- [`flutter/booking-and-negotiation.md`](modules/flutter/booking-and-negotiation.md) — Customer/Provider Booking flows, offers, appointments, clarification, cancellation and lifecycle UI.
 - Additional backend, Flutter, and cross-cutting context files — load only when present and relevant to the task.
 - `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
