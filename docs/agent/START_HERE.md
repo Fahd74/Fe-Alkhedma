@@ -24,6 +24,10 @@ For informational questions that do not change project files, use the relevant a
 
 If an Agent does not automatically discover `AGENTS.md`, explicitly provide both `AGENTS.md` and this file, [`TASK_REGISTER.md`](TASK_REGISTER.md), and only the applicable shared/module references. Build the task execution brief from Markdown sources at runtime.
 
+### 1.1 Antigravity Skills
+
+Shared project Skills live in the repository under `.agents/skills/` and are discovered by Antigravity when the repository root is opened as the workspace. See [SKILLS.md](SKILLS.md) for the skill inventory, usage guidance, and the separate per-member installation steps for the upstream Superpowers plugin. Skills are procedural aids and do not override this entry point or canonical project sources.
+
 ## 2. Canonical project references
 
 The following are the canonical project documents. Their current approved copies must be available to the team (recommended repository location: `docs/project-reference/`). Preserve exact filenames and version numbers. A filename in this table does not prove that the file is present in the current checkout.
