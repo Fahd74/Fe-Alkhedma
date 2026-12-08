@@ -22,7 +22,7 @@ Then load:
 - The relevant Backend module context.
 - The matching Flutter feature context if the task changes the mobile app.
 - Any cross-cutting context that is directly affected (API, Firebase/security, Media, Offline, design system, testing).
-- The exact WBS task context, if one exists.
+- The exact WBS row and relevant supplemental sheets from the current Task Board; the execution workflow turns these into a temporary task brief.
 
 Do **not** load every module file by default. Use the task's WBS scope and dependency graph to determine which contexts are necessary. A cross-module task may require more than one module context and the applicable cross-cutting contracts.
 
@@ -85,19 +85,35 @@ Load these when a task crosses several features or changes a shared integration.
 - A module may be touched by multiple WBS tasks with different Owners. The Agent must identify the task's actual Owner from the current Task Board every time.
 - A single WBS task may require multiple module contexts. Loading a module file does not authorize work outside the assigned task.
 
-## 6. Task-specific contexts
+## 6. Task execution context — assembled on demand
 
-Task-specific contexts live in the adjacent `docs/agent/tasks/` directory. They turn one verified WBS assignment into a focused execution guide and must be used only for that exact task.
+The framework does **not** maintain a separate context file for every WBS task. Instead, the Agent assembles a short-lived execution brief when a task is selected.
 
-| Context file | WBS task | Load when |
-|---|---|---|
-| [tasks/SH-BE-01.md](../tasks/SH-BE-01.md) | SH-BE-01 — Repository baseline & Flask Backend foundation. | Verifying or establishing the repository baseline and minimal Flask Modular Monolith skeleton. |
+For each assigned WBS item:
 
-Rules:
-- The current Task Board remains the source of truth for task identity, human Owner, dependencies, deliverable, acceptance criteria, Definition of Done, start gate, target date, and status.
-- Load only the task context matching the assigned WBS ID. Do not treat another task's guidance as permission to expand scope.
-- A task context is derived guidance. It cannot freeze an API, schema, architecture, security rule, or product requirement that the canonical sources leave open.
-- Not every WBS item automatically needs its own file. Add task contexts when they provide material value for complex, high-risk, dependency-heavy, or cross-cutting work.
+1. Read its exact row in the current Task Board. Extract the WBS ID, task title, single human Owner, dependencies, deliverables, acceptance criteria, Definition of Done, start gate, and status. Treat target dates as planning information, not completion evidence.
+2. Inspect only the relevant supplementary Task Board sheets, such as Governance & Delivery Milestones, API, Offline, or other planning/acceptance details.
+3. Use the module index to select only the Backend, Flutter, and cross-cutting contexts required by that task.
+4. Consult the relevant SRS, MVP Scope Baseline, Architecture, Open Decisions, Engineering Standards, and Quality Gates sections.
+5. Assemble a concise execution brief in the current prompt/session containing:
+   - Task objective and exact WBS identity / human Owner.
+   - Deliverable, acceptance criteria, and Definition of Done.
+   - In-scope and out-of-scope boundaries.
+   - Dependencies and mandatory gates, with evidence status.
+   - Relevant Domain/module ownership and technical constraints.
+   - Relevant open decisions, unverified integrations, and blockers.
+   - Files/areas to inspect, implementation approach, tests, and evidence to produce.
+
+The brief is a temporary working aid. Do not create one Markdown file per WBS task, duplicate the Task Board in another tracker, or treat the generated brief as a new source of truth.
+
+**Authority remains separated:**
+- Task Board: what task exists, who owns it, its dependencies, deliverables, acceptance, and planned status/date.
+- SRS and Scope Baseline: required product behavior and MVP boundaries.
+- Architecture: approved technical/domain/security design and its maturity/open items.
+- Module contexts and shared Agent guidance: reusable knowledge and engineering guardrails.
+- Runtime execution brief: a concise assembly of the above for the selected task only.
+
+If a required Task Board row, dependency, source section, contract, or approval is unavailable or conflicting, report the exact gap; do not fill it with an assumption. Rebuild the brief when the task assignment, Task Board, approved sources, or dependency evidence changes.
 
 ## 7. Required structure for each module context
 
@@ -146,7 +162,7 @@ Create contexts in dependency/value order, not alphabetically:
 10. **Available:** Flutter Authentication & Onboarding; Customer Profile; Provider Setup; Discovery; Booking & Negotiation.
 11. **Available:** all eight Flutter feature contexts are present and linked above.
 
-No Flutter feature context remains in the planned list; the Agent must still follow current Task Board ownership, dependencies and implementation gates. Task-specific contexts are a separate layer and are indexed in Section 6 above.
+No Flutter feature context remains in the planned list; the Agent must still follow current Task Board ownership, dependencies and implementation gates. Task execution context is assembled on demand as described in Section 6; it is not a separate file layer.
 
 This is a documentation order only. Actual implementation start order is controlled by Task Board dependencies and gates, not this list.
 
