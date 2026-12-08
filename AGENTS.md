@@ -13,16 +13,16 @@ Before making project implementation or repository changes:
 
 1. Read this file completely.
 2. Read docs/agent/START_HERE.md completely.
-3. Identify the exact WBS ID and its single human Owner in the current Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled.
+3. Identify the exact WBS ID and its single human Owner in `docs/agent/TASK_REGISTER.md`.
 4. Read the task's dependencies, deliverables, acceptance criteria, and applicable gates.
 5. Read the relevant sections of the authoritative project references identified in START_HERE.md.
 6. Inspect the current repository, existing code, tests, configuration, and Git state before proposing or making changes.
 
-Load only the shared and module-specific context needed for the assigned work. Build a concise task execution brief on demand from the exact Task Board row, relevant Task Board sheets, applicable module contexts, and authoritative project sources; do not require or create a separate task-context file for each WBS item. Do not assume that a referenced document is available merely because its filename is listed. If an authoritative source or required task detail is unavailable, report the exact missing item and do not invent its content.
+Load only the shared and module-specific context needed for the assigned work. Build a concise task execution brief on demand from the exact `docs/agent/TASK_REGISTER.md` record, applicable `GOVERNANCE.md` rules, `QUALITY_GATES.md`, `CODEX_PLAYBOOK.md` when Codex is used, relevant module contexts (including Offline & Sync when applicable), and authoritative project sources. Do not read spreadsheet tabs as Agent workflow inputs and do not create a separate task-context file for each WBS item. Do not assume that a referenced document is available merely because its filename is listed. If an authoritative source or required task detail is unavailable, report the exact missing item and do not invent its content.
 
 For an informational question that does not change project files or implementation, answer from the relevant available sources without inventing a WBS assignment. For implementation or repository changes, a valid WBS ID and identifiable human Owner are mandatory. If either is missing, stop before making changes and request direction.
 
-If an Agent does not automatically discover AGENTS.md, the human operator must explicitly provide this file and docs/agent/START_HERE.md, together with only the applicable shared and module contexts. The task execution brief is assembled from the Task Board at runtime.
+If an Agent does not automatically discover AGENTS.md, the human operator must explicitly provide this file, `docs/agent/START_HERE.md`, `docs/agent/TASK_REGISTER.md`, and only the applicable shared/module references. The task execution brief is assembled from Markdown sources at runtime.
 
 ## 2. Source-of-truth and conflict handling
 
@@ -94,7 +94,7 @@ These are high-impact reminders, not a replacement for the SRS, Scope Baseline, 
 For each implementation task:
 
 1. **Understand:** Identify the expected outcome, boundaries, affected module(s), human Owner, and acceptance criteria.
-2. **Check dependencies:** Verify predecessor WBS tasks and mandatory gates using current Task Board data and actual evidence. A target date passing does not mean a dependency is complete.
+2. **Check dependencies:** Verify predecessor WBS tasks and mandatory gates using `docs/agent/TASK_REGISTER.md` and actual evidence. A target date passing does not mean a dependency is complete.
 3. **Inspect:** Review relevant source files, existing patterns, tests, configuration, and current Git state.
 4. **Plan:** For non-trivial work, prepare a concise plan with intended files/components, implementation steps, risks, and tests. Proceed when the task is sufficiently specified and within approved scope. Pause only for a real blocker, unresolved decision, missing authorization, or failed prerequisite gate.
 5. **Implement:** Keep changes inside the assigned task and module boundaries. Follow the repository's established branch/PR convention. Do not commit ordinary feature implementation directly to the default branch.
@@ -166,5 +166,5 @@ The shared Agent Context Framework lives under docs/agent/, with this file at th
 
 - Treat these files as the team's maintained execution guidance, not as independent sources of product requirements.
 - Update derived context when the authoritative project sources change; record which source/version caused the update.
-- Keep shared context identical for all team members. Use module-specific files for reusable domain/feature knowledge. Derive task-specific execution guidance at runtime from the current Task Board row and applicable shared/module contexts; do not maintain one context file per WBS item.
-- The Project Owner has delegated direct creation and maintenance of framework files to the designated context maintainer. This authorization is limited to /AGENTS.md and docs/agent/**. It does not authorize application-code changes, edits to authoritative SRS/Baseline/Architecture/Task Board documents, deployments, secrets, destructive operations, or other repository administration.
+- Keep shared context identical for all team members. Use module-specific files for reusable domain/feature knowledge. Derive task-specific execution guidance at runtime from `docs/agent/TASK_REGISTER.md`, `GOVERNANCE.md`, `QUALITY_GATES.md`, `CODEX_PLAYBOOK.md` when relevant, and applicable shared/module contexts; do not maintain one context file per WBS item.
+- The Project Owner has delegated direct creation and maintenance of framework files to the designated context maintainer. This authorization is limited to /AGENTS.md and docs/agent/**. It does not authorize application-code changes, edits to authoritative SRS/Baseline/Architecture documents, deployments, secrets, destructive operations, or other repository administration. Updates to WBS execution records must follow the approved task-record change process and be reflected in `docs/agent/TASK_REGISTER.md`.
