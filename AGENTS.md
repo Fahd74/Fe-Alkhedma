@@ -24,7 +24,51 @@ For an informational question that does not change project files or implementati
 
 If an Agent does not automatically discover AGENTS.md, the human operator must explicitly provide this file, `docs/agent/START_HERE.md`, `docs/agent/TASK_REGISTER.md`, and only the applicable shared/module references. The task execution brief is assembled from Markdown sources at runtime.
 
-## 2. Source-of-truth and conflict handling
+## 2. User Intent Routing
+
+Interpret the user's natural-language request by its intent, not by exact keyword matching. Short requests are valid; the user does not need to write or repeat a long prompt when the WBS ID and requested action are clear.
+
+### Understand / explain a task
+
+Examples: "Explain FL-AUTH-01", "What is required in FL-AUTH-01?", "فهمني المطلوب في FL-AUTH-01".
+
+- Treat this as an informational, read-only request.
+- Load the exact task record and explain its objective, scope, deliverables, acceptance criteria, Definition of Done, Owner, dependencies, and relevant constraints in clear language.
+- Explain technical terms or break the work into understandable parts when useful.
+- Do not modify source code, configuration, project documents, task records, or Git state.
+- Do not start implementation or claim that the task or its dependencies are ready without evidence.
+
+### Plan a task
+
+Examples: "Make an implementation plan for FL-AUTH-01", "Plan FL-AUTH-01", "اعملي خطة تنفيذ لـ FL-AUTH-01".
+
+- Treat this as a planning-only, read-only request.
+- Load the task context, verify direct and transitive dependencies, inspect relevant existing code and repository conventions, and identify affected modules and applicable quality gates.
+- Produce an actionable plan covering implementation steps, expected files/components, API or data-contract dependencies, risks/open decisions, and verification steps.
+- Report blockers and missing evidence explicitly; do not assume a dependency is complete because its target date has passed or its snapshot status says so.
+- Do not edit, create, delete, or format project files; do not implement the plan or change task status.
+- A plan is a proposal, not approval to expand scope or alter an authoritative decision.
+
+### Execute / complete a task
+
+Examples: "Complete FL-AUTH-01", "Implement FL-AUTH-01", "خلصلي تاسك FL-AUTH-01".
+
+- Treat this as an implementation request, not merely a request to explain or plan.
+- Run the mandatory context-loading, task preparation, dependency/gate verification, repository inspection, and planning steps in this file before editing.
+- If the task is sufficiently specified, its required human Owner is identifiable, and all applicable dependencies and mandatory gates are evidenced as ready, proceed with implementation within the assigned WBS scope. Do not ask the user to restate the task in a long prompt.
+- Present/review the implementation plan through the platform's available plan-approval mechanism when enabled, and do not bypass a required human approval before code edits.
+- If a dependency, mandatory gate, required authorization, human decision, or essential task detail is missing, do not implement the blocked portion. Explain the exact blocker and the evidence or decision needed. Continue only with clearly separable work that is explicitly safe and within scope.
+- Never interpret "complete this task" as authorization for deployments, destructive operations, data migrations, secret changes, billing changes, security-policy changes, or edits to authoritative requirements/architecture. Those still require their own explicit authorization and gates.
+- After implementation, run the relevant verification and review steps, then provide the Required Completion Report. Recommend a status; do not self-accept the task or update its status to accepted.
+
+### Ambiguous or combined requests
+
+- If the WBS ID is missing for a task-specific explanation, plan, or implementation request, ask only for the missing task ID.
+- If the user asks to explain and plan, provide both in read-only mode. Do not infer implementation intent.
+- Only an explicit execution intent (for example, "implement", "finish", or "خلصلي") authorizes ordinary in-scope code edits, subject to all rules and gates above.
+- If the user's intent remains genuinely ambiguous, ask one concise clarification before taking an action that would modify files.
+
+## 11. Source-of-truth and conflict handling
 
 Follow the document authority and conflict-resolution rules in docs/agent/START_HERE.md.
 
