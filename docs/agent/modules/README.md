@@ -52,15 +52,15 @@ The module names and ownership below follow Architecture v1.0.1 Sections 7–10.
 
 ## 3. Flutter feature contexts
 
-Flutter feature names follow Architecture v1.0.1 Section 5.2. They are UI/application features, not replacements for Backend Domain ownership. The Authentication & Onboarding and Customer Profile contexts are available; the remaining six of the eight listed Flutter contexts are still planned.
+Flutter feature names follow Architecture v1.0.1 Section 5.2. They are UI/application features, not replacements for Backend Domain ownership. The Authentication & Onboarding, Customer Profile, Provider Setup, Discovery, and Booking & Negotiation contexts are available; the remaining three of the eight listed Flutter contexts are still planned.
 
 | Context file | Feature area | Load when |
 |---|---|---|
 | `flutter/authentication-and-onboarding.md` | Registration, email OTP verification, sign-in and password reset. | Authentication screens, session state, account onboarding and OTP UI. |
 | `flutter/customer-profile.md` | Customer profile and default address. | Customer account/profile editing, address forms, account details. |
-| `flutter/provider-setup.md` | Provider profile setup, service, coverage, working schedule. | Provider onboarding/setup and management screens. |
-| `flutter/discovery.md` | Categories, search, governorate filter, sorting, Provider details. | Search/listing/detail UI, cursor pagination and Provider review display. |
-| `flutter/booking-and-negotiation.md` | Booking request, offers, appointment proposals, clarification, lifecycle, active/history/schedule views. | Booking forms, negotiation UI/state, clarification and execution status screens. |
+| [flutter/provider-setup.md](flutter/provider-setup.md) | Provider profile setup, service, coverage, working schedule. | Provider onboarding/setup and management screens. |
+| [flutter/discovery.md](flutter/discovery.md) | Categories, search, governorate filter, sorting, Provider details. | Search/listing/detail UI, cursor pagination and Provider review display. |
+| [flutter/booking-and-negotiation.md](flutter/booking-and-negotiation.md) | Booking request, offers, appointment proposals, clarification, lifecycle, active/history/schedule views. | Booking forms, negotiation UI/state, clarification and execution status screens. |
 | `flutter/booking-chat.md` | Booking-specific text chat. | Accepted-only chat, participant messaging, closed-booking read-only behavior. |
 | `flutter/reviews.md` | Customer review form and Provider reply. | Review eligibility/publishing, immutable review display and replies. |
 | `flutter/notifications.md` | Post-login permission UX, device-token registration and push receipt/navigation. | FCM client registration, permission states and notification handling. |
@@ -129,7 +129,8 @@ Create contexts in dependency/value order, not alphabetically:
 7. **Available:** Cross-cutting API Client & Contracts; Firebase & Security.
 8. **Available:** Offline & Sync; Media & Storage; Design System & Localization.
 9. **Available:** Cross-cutting Testing & Observability.
-10. Flutter feature contexts: Authentication & Onboarding and Customer Profile are **available**; the remaining six are planned, aligned with the actual WBS and Figma screens.
+10. **Available:** Flutter Authentication & Onboarding; Customer Profile; Provider Setup; Discovery; Booking & Negotiation.
+11. Remaining Flutter feature contexts: Booking Chat; Reviews; Notifications — planned, aligned with the actual WBS and Figma screens.
 
 This is a documentation order only. Actual implementation start order is controlled by Task Board dependencies and gates, not this list.
 
