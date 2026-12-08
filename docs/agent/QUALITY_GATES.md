@@ -3,9 +3,9 @@
 **Status:** Approved / Active  
 **Version:** 0.1  
 **Baseline date:** 08 December 2026  
-**Source baseline:** SRS v2.1, Architecture v1.0.1 EN (especially Sections 20–22), Task Board v1.2 Reconciled, and Implementation Handoff v1.0.1.
+**Source baseline:** SRS v2.1, Architecture v1.0.1 EN (especially Sections 20–22), `TASK_REGISTER.md`, `GOVERNANCE.md`, and Implementation Handoff v1.0.1.
 
-> This document consolidates the project's test and release gates. The Task Board owns task-level acceptance criteria and dependencies; the Architecture owns technical validation requirements; the SRS owns user-visible requirements and NFR targets. This guide does not mark any gate as passed.
+> This document consolidates the project's test and release gates. `TASK_REGISTER.md` owns Agent-facing task acceptance criteria and dependencies; the Architecture owns technical validation requirements; the SRS owns user-visible requirements and NFR targets; `GOVERNANCE.md` records shared milestone and ownership policy. This guide does not mark any gate as passed.
 
 ## 1. Gate policy
 
@@ -22,7 +22,7 @@ A gate is a mandatory prerequisite, not a calendar milestone or a checklist that
 
 Before starting or handing off any WBS task, confirm:
 
-1. Exact WBS ID and single human Owner from the current Task Board.
+1. Exact WBS ID and single human Owner from `TASK_REGISTER.md`.
 2. Dependencies and start gate satisfied with evidence.
 3. Deliverable, acceptance criteria, and Definition of Done understood.
 4. Implementation remains within approved MVP scope and the task/module boundary.
@@ -81,7 +81,7 @@ These shared choices do not mean every capability DTO, validation schema, or err
 ## 4. Firestore Security Gate
 
 **Dependency chain:** `SH-DB-01 → SH-SEC-01 → TEST-SEC-01`.  
-**Owners in Task Board v1.2:** SH-DB-01 — Amir; SH-SEC-01 — Ramez; TEST-SEC-01 — Ramez.  
+**Owners in the `TASK_REGISTER.md` baseline:** SH-DB-01 — Amir; SH-SEC-01 — Ramez; TEST-SEC-01 — Ramez.  
 **Applies before:** Protected direct Firestore read/listener integration.
 
 ### Required artifacts
@@ -120,7 +120,7 @@ These shared choices do not mean every capability DTO, validation schema, or err
 ## 5. External Services Gate
 
 **Related WBS:** `POC-HOST-01`, `POC-EMAIL-01`, `POC-FCM-01`, `POC-MEDIA-01`.  
-Their Owners in Task Board v1.2 are Amir, Ramez, Bilal, and Monir respectively.
+Their Owners in the `TASK_REGISTER.md` baseline are Amir, Ramez, Bilal, and Monir respectively.
 
 Each provider requires a focused proof of concept (PoC) using test identities/data, secure credentials, and the MVP no-billing constraint.
 
@@ -177,7 +177,7 @@ Exit: repeatable upload/download and access-denial evidence, expiry result, and 
 
 ## 6. Domain and capability verification gate
 
-Every Backend/Flutter capability must prove its own Task Board acceptance criteria plus its relevant domain invariants.
+Every Backend/Flutter capability must prove its own `TASK_REGISTER.md` acceptance criteria plus its relevant domain invariants.
 
 ### Backend domain / API test coverage
 
@@ -202,11 +202,11 @@ Every Backend/Flutter capability must prove its own Task Board acceptance criter
 ## 7. Offline Gate
 
 **Related WBS:** `FL-OFF-01`, `FL-OFF-02`, `INT-OFF-01`, `TEST-OFF-01`.  
-**Owner in Task Board v1.2:** Omnia for all four.
+**Owner in the `TASK_REGISTER.md` baseline:** Omnia for all four.
 
 ### Entry requirements
 
-- Offline logical schema and lifecycle are aligned with Architecture v1.0.1 Section 22 and the Task Board Offline & Sync sheet.
+- Offline logical schema and lifecycle are aligned with Architecture v1.0.1 Section 22 and the the [Offline & Sync context](modules/cross-cutting/offline-and-sync.md).
 - API client and Booking version contracts are available for mutation review.
 - Logout retain-vs-clear remains an explicit Project Owner decision; until decided, immediate in-memory/session isolation and `owner_uid` separation are mandatory.
 
@@ -245,7 +245,7 @@ Every Backend/Flutter capability must prove its own Task Board acceptance criter
 
 ## 8. Integration and Feature Freeze Gate
 
-**Related tasks:** all required `INT-*` WBS items; exact dependencies and Owners are in Task Board v1.2.
+**Related tasks:** all required `INT-*` WBS items; exact dependencies and Owners are in `TASK_REGISTER.md`.
 
 Before feature freeze:
 - Required Backend and Flutter capabilities are integrated against frozen contracts.
@@ -255,11 +255,11 @@ Before feature freeze:
 - No new feature scope is introduced during/after the planned Feature Freeze.
 - Open high-risk dependencies are recorded with explicit disposition.
 
-The Task Board v1.2 lists 19 Dec 2026 as the Feature Freeze target. This is a planning date, not proof the gate has passed.
+`GOVERNANCE.md` records 19 Dec 2026 as the Feature Freeze target. This is a planning date, not proof the gate has passed.
 
 ## 9. System Testing Gate
 
-The Task Board assigns the major system-test tasks as follows:
+`TASK_REGISTER.md` assigns the major system-test tasks as follows:
 
 | WBS | Test deliverable | Owner | Required evidence |
 |---|---|---|---|
@@ -286,7 +286,7 @@ SRS v2.1 targets under normal connectivity and agreed workload:
 - 95% of Booking, negotiation, and chat operations within 2 seconds.
 - Image-upload time and external-service latency are excluded from the stated operation target.
 
-Task Board / Architecture performance design:
+`TASK_REGISTER.md` / Architecture performance design:
 - Representative workload up to 25 concurrent users.
 - Mix: 10 Discovery, 8 Booking/Negotiation, 4 Chat, and 3 Booking details/history.
 - Measure cold starts separately.
@@ -346,7 +346,7 @@ Every gate/task evidence report should identify:
 | Field | Required content |
 |---|---|
 | WBS / Gate | Exact task and gate name. |
-| Human Owner | Single named Owner from Task Board. |
+| Human Owner | Single named Owner from `TASK_REGISTER.md`. |
 | Build / commit | Commit SHA, app version/build ID, or API deployment identifier relevant to the run. |
 | Environment | Emulator/device, Android version, backend URL/environment, Firebase project/emulator, provider test account (never secret). |
 | Command / scenario | Exact executed command or manual scenario. |
@@ -368,6 +368,9 @@ Use only these statuses:
 
 - Architecture v1.0.1 EN: Sections 20–22, especially 21.1–21.3 and 22.5–22.6.
 - SRS v2.1: NFR performance, reliability, security/privacy, Offline, requirements and Booking flows.
-- Task Board v1.2: Dashboard gates, WBS Task Board, Offline & Sync, Codex Playbook and Governance sheets.
+- [`TASK_REGISTER.md`](TASK_REGISTER.md): WBS task records and task-level acceptance.
+- [`GOVERNANCE.md`](GOVERNANCE.md): shared ownership rules, schedule assumptions, start rules and milestones.
+- [`modules/cross-cutting/offline-and-sync.md`](modules/cross-cutting/offline-and-sync.md): Offline cache, drafts, TTL and conflict design.
+- [`CODEX_PLAYBOOK.md`](CODEX_PLAYBOOK.md): Codex testing/review capabilities, prompts and manual verification boundaries.
 - Implementation Handoff v1.0.1: Sections 5–9 (Mandatory Gates, Owner/Review, Offline, Release).
 - See [START_HERE.md](START_HERE.md), [ARCHITECTURE_GUARDRAILS.md](ARCHITECTURE_GUARDRAILS.md), [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md), and [EXECUTION_WORKFLOW.md](EXECUTION_WORKFLOW.md).
