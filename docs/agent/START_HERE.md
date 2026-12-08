@@ -138,7 +138,7 @@ The Task Board is the execution register. Do not create competing task status or
 
 ## 8. Context framework map
 
-The shared framework is organized as follows. The six Backend contexts listed below are present; other paths in the module index may still be planned until their files are created.
+The shared framework is organized as follows. The nine Backend contexts listed below are present; other paths in the module index may still be planned until their files are created.
 
 - `/AGENTS.md` — repository-wide agent operating rules.
 - `docs/agent/START_HERE.md` — this entry point and project reference map.
@@ -156,6 +156,9 @@ The shared framework is organized as follows. The six Backend contexts listed be
 - [`backend/provider-management.md`](modules/backend/provider-management.md) — Provider service, coverage and weekly schedule ownership.
 - [`backend/discovery.md`](modules/backend/discovery.md) — read-only provider search, filtering, sorting and projection.
 - [`backend/booking.md`](modules/backend/booking.md) — Booking lifecycle, negotiation, appointment proposals and clarification.
+- [`backend/chat.md`](modules/backend/chat.md) — BookingChat ownership, Accepted-only participant chat, immutable text messages and closure.
+- [`backend/shared-media.md`](modules/backend/shared-media.md) — MediaAsset lifecycle, private signed storage access and consumer-owned attachment rules.
+- [`backend/notifications.md`](modules/backend/notifications.md) — device registration and direct post-commit business-event FCM delivery.
 - Additional backend, Flutter, and cross-cutting context files — load only when present and relevant to the task.
 - `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
