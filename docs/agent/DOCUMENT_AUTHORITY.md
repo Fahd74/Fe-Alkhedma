@@ -15,7 +15,8 @@ The project has several documents because they answer different questions:
 - What must the product do? — Requirements.
 - What is included in the MVP, and what is deferred or excluded? — Scope.
 - How should the approved product be structured technically? — Architecture.
-- Who is responsible for each implementation task, and what must be delivered first? — Task Board.
+- Which WBS task is assigned, to whom, with what dependencies and acceptance? — `TASK_REGISTER.md`.
+- What shared team rules and delivery milestones apply? — `GOVERNANCE.md`.
 - How should the team start and execute the work? — Implementation Handoff.
 - What does the handoff pack contain, and what was still open when it was prepared? — README.
 - How should an AI Agent navigate and use these sources? — Agent Context Framework.
@@ -31,7 +32,11 @@ The following files are the canonical project references. Use the exact current 
 | `Home_Services_Marketplace_SRS_English_v2.1.docx` | v2.1 — 01 Dec 2026 | Requirements authority | Functional behavior, actors, user journeys, business rules, non-functional requirements, and requirement-level acceptance. |
 | `Home_Services_Marketplace_MVP_Scope_Baseline_English_v1.1.docx` | v1.1 — 01 Dec 2026 | Scope authority | MVP Included / Deferred / Excluded boundaries, Production-only treatment, and the approved scope baseline. Read with SRS v2.1. |
 | `Home_Services_Marketplace_System_Architecture_Design_v1.0.1_EN.docx` | v1.0.1 — 07 Dec 2026 | Current technical architecture authority | System boundaries, containers, module/domain ownership, conceptual domain model, persistence, API, security, Offline, integration, testing design, and technical gates. |
-| `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled.xlsx` | v1.2 — updated 07 Dec 2026 | Execution-register authority | The 51 WBS IDs, exactly one human Owner per task, dependencies, deliverables, acceptance criteria, start gates, milestones, and planning target dates. |
+| [`docs/agent/TASK_REGISTER.md`](TASK_REGISTER.md) | v1.0 — transcribed from the v1.2 reconciled snapshot (07 Dec 2026) | Agent execution-register authority | The 51 WBS IDs, exactly one human Owner per task, dependencies, deliverables, task-level acceptance criteria, Definition of Done, start gates, status snapshot and planning target dates. |
+| [`docs/agent/GOVERNANCE.md`](GOVERNANCE.md) | v1.0 — 08 Dec 2026 | Shared governance authority | Ownership/accountability rules, sprint/capacity assumptions, start and integration rules, shared delivery milestones and human-facing dashboard boundaries. |
+| [`docs/agent/CODEX_PLAYBOOK.md`](CODEX_PLAYBOOK.md) | v1.0 — 08 Dec 2026 | Codex execution guidance | Codex capability matrix, prerequisites, reusable prompts, safety constraints and human verification boundaries. |
+| [`docs/agent/modules/cross-cutting/offline-and-sync.md`](modules/cross-cutting/offline-and-sync.md) | Active context | Offline design reference | Detailed local persistence, cache, TTL, draft, session-isolation and conflict rules; no workbook sheet is required by the Agent. |
+| `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled.xlsx` | v1.2 — updated 07 Dec 2026 | Dated source snapshot / optional human planning view | Historical source used to create the Agent-facing Markdown register. It is not an Agent workflow dependency; do not read spreadsheet tabs to select or execute tasks. |
 | `Home_Services_Marketplace_Implementation_Handoff_v1.0.1.docx` | v1.0.1 — 07 Dec 2026 | Team kickoff / execution guide | Practical execution sequence, mandatory gates, ownership and review rules, and evidence expectations. |
 | `README_Home_Services_Marketplace_Handoff_Pack_v1.2.txt` | v1.2 — prepared 07 Dec 2026 | Pack index and status-caveat authority | Pack contents, document-authority summary, open/unverified snapshot, and explicit warning that target dates are not completion evidence. It is included inside `Home_Services_Marketplace_Implementation_Handoff_Pack_v1.2.zip`. |
 
@@ -39,7 +44,7 @@ Supporting planning source:
 
 | Source | Status | Rule |
 |---|---|---|
-| `Home_Services_Marketplace_Detailed_Design_and_Implementation_Roadmap_v1.0_AR.docx` | Supporting planning history | May help explain earlier planning, but it does not override the current SRS v2.1, Scope Baseline v1.1, Architecture v1.0.1, or Task Board v1.2. |
+| `Home_Services_Marketplace_Detailed_Design_and_Implementation_Roadmap_v1.0_AR.docx` | Supporting planning history | May help explain earlier planning, but it does not override the current SRS v2.1, Scope Baseline v1.1, Architecture v1.0.1, or `TASK_REGISTER.md`. |
 
 ### 2.1 Relationship between the core sources
 
@@ -48,12 +53,15 @@ There is no single universal winner for every type of statement. Apply the autho
 1. **Requirements questions:** SRS v2.1.
 2. **MVP boundary / deferred / excluded / Production-only questions:** Scope Baseline v1.1, read together with SRS v2.1.
 3. **Technical design questions:** Architecture v1.0.1, but only for decisions it actually approves. Items marked open, pending, candidate, or requiring verification remain unresolved.
-4. **Task identity, human ownership, dependencies, deliverables, and gates:** Task Board v1.2.
-5. **Practical startup and execution guidance:** Implementation Handoff v1.0.1, with row-level assignments and dependencies taken from Task Board v1.2.
+4. **Agent task identity, human ownership, dependencies, deliverables, task acceptance, and start gates:** `TASK_REGISTER.md`.
+5. **Shared team ownership rules, scheduling assumptions and milestones:** `GOVERNANCE.md`.
+6. **Codex assistance boundaries and reusable test/review prompts:** `CODEX_PLAYBOOK.md`.
+7. **Offline implementation design:** `modules/cross-cutting/offline-and-sync.md` and Architecture v1.0.1.
+8. **Practical startup and execution guidance:** Implementation Handoff v1.0.1 and `EXECUTION_WORKFLOW.md`, with row-level task assignments and dependencies read from `TASK_REGISTER.md`.
 6. **Pack contents, historical status caveats, and source map:** README v1.2.
 7. **Historical rationale only:** Roadmap v1.0.
 
-The README v1.2 states this relationship explicitly: SRS v2.1 is the requirements reference; Scope Baseline v1.1 defines MVP boundaries; Architecture v1.0.1 is the current reconciled technical reference; Task Board v1.2 is the execution register; Handoff v1.0.1 is the kickoff guide; Roadmap v1.0 is supporting context only.
+The README v1.2 describes the original source-pack relationship. For the Agent workflow, task assignments and acceptance fields are transcribed into `TASK_REGISTER.md`; the Excel workbook remains a dated planning snapshot, not a runtime dependency. SRS v2.1, Scope Baseline v1.1 and Architecture v1.0.1 retain their respective product, scope and technical authority.
 
 ## 3. How to select the right source
 
@@ -64,8 +72,8 @@ The README v1.2 states this relationship explicitly: SRS v2.1 is the requirement
 | What exact Booking behavior or status transition is required? | SRS v2.1 | Architecture v1.0.1 for ownership/technical enforcement |
 | What domain owns a business rule or write? | Architecture v1.0.1 | SRS v2.1 for the user-visible rule |
 | Which API, data, security, or Offline design is approved? | Architecture v1.0.1 | Handoff v1.0.1 for gates and evidence |
-| What task should be performed, by whom, and after which dependency? | Task Board v1.2 | Handoff v1.0.1 |
-| What proof is required before a task/gate can pass? | Task Board v1.2 and Architecture v1.0.1 | Handoff v1.0.1 |
+| What task should be performed, by whom, and after which dependency? | `TASK_REGISTER.md` | `GOVERNANCE.md` / Handoff v1.0.1 |
+| What proof is required before a task/gate can pass? | `TASK_REGISTER.md`, `QUALITY_GATES.md` and Architecture v1.0.1 | Handoff v1.0.1 |
 | What did the original handoff pack contain or claim was still unverified? | README v1.2 | Handoff v1.0.1 |
 | Why was an earlier design discussed? | Roadmap v1.0 | Do not treat it as a current decision source |
 
@@ -96,7 +104,7 @@ Many apparent conflicts disappear when each source is read within its purpose. F
 
 - The SRS defines that a requested appointment must be within working periods; the Architecture explains how Booking validates a proposal against Provider Management's schedule.
 - The Scope Baseline identifies a feature as deferred; the SRS may preserve a Production target separately from MVP acceptance.
-- The Task Board identifies a required task and its Owner; the Architecture defines the design that the task must implement.
+- `TASK_REGISTER.md` identifies a required task and its Owner; the Architecture defines the design that the task must implement.
 
 These are not conflicts if both statements can be satisfied together.
 
@@ -154,26 +162,28 @@ These examples illustrate how to apply the sources; they are not permission to b
 | Repository setup statement | README/Handoff describe the repository as not connected when the pack was prepared on 07 Dec 2026. This is a historical pack-preparation statement. Current GitHub/repository state must be inspected separately. | Do not repeat historical setup notes as proof that the repository is currently missing or empty. |
 | Task statuses and target dates | Task Board v1.2 contains a dated planning snapshot and target dates. Current status requires actual repository/task evidence and Owner confirmation. | Do not mark a task Done because its due date passed, code was generated, or a planned milestone date arrived. |
 
-## 6. Task Board authority and execution status
+## 6. Agent Task Register authority and execution status
 
-The Task Board v1.2 is the authoritative execution register for:
+`TASK_REGISTER.md` is the authoritative Agent-facing execution register. It contains the 51 WBS records transcribed from the reconciled v1.2 planning snapshot dated 07 Dec 2026:
 
-- Existing WBS identifiers (51 tasks in the v1.2 snapshot).
+- Existing WBS identifiers.
 - Exactly one named human Owner per WBS task.
 - Dependencies and start gates.
 - Deliverables, acceptance criteria, and Definition of Done.
-- Planning milestones and target dates.
+- Codex-support guidance, planning status and target dates, and complexity.
+
+`GOVERNANCE.md` separately controls shared ownership/accountability rules, sprint and capacity assumptions, dependency-first start policy, shared gates and milestone targets. `QUALITY_GATES.md` defines required evidence and pass/exit criteria. The Offline & Sync module context and Codex Playbook provide reusable technical and tool-use guidance.
 
 Rules:
 
-1. Preserve WBS IDs and Owner assignments unless a Project Owner-approved Task Board update changes them.
-2. Do not create a new WBS ID, reassign an Owner, change dependencies, or redefine acceptance criteria inside Agent Context files.
-3. The Task Board determines the planned work and acceptance expectations; it does not itself prove that implementation or verification has happened.
-4. Treat dates as planning targets, not status evidence.
+1. Preserve WBS IDs and Owner assignments unless an approved Project Owner change authorizes a `TASK_REGISTER.md` update.
+2. Do not create a new WBS ID, reassign an Owner, change dependencies, or redefine acceptance criteria inside other Agent Context files.
+3. `TASK_REGISTER.md` determines planned work and acceptance expectations; it does not prove that implementation or verification has happened.
+4. Treat snapshot status and dates as planning information, not completion evidence.
 5. A task is not accepted merely because a code file exists, an Agent says it is complete, or a single command passes. Use the exact acceptance criteria and required evidence, then obtain human acceptance from the task Owner and required reviewer.
-6. If the current Task Board copy differs from v1.2, inspect the current version and its approval status before assigning work.
+6. Approved changes to task records must be reflected in `TASK_REGISTER.md` and linked to their approval/change record. The Agent must not consult the workbook to resolve or supplement a task record.
 
-The Task Board v1.2 dashboard records a snapshot dated 07 Dec 2026. It must not be treated as a live status source after that snapshot.
+The spreadsheet v1.2 data used to prepare this register is a dated 07 Dec 2026 source snapshot and may remain a human-facing planning view. It is not an Agent workflow dependency or an alternative task authority.
 
 ## 7. Architecture authority and maturity labels
 
@@ -290,7 +300,7 @@ This guide was prepared from the current handoff set:
 - SRS v2.1 — 01 Dec 2026.
 - MVP Scope Baseline v1.1 — 01 Dec 2026.
 - System & Architecture Design v1.0.1 EN — 07 Dec 2026.
-- Final Task Board v1.2 Reconciled — updated 07 Dec 2026.
+- `TASK_REGISTER.md` v1.0 — Agent-facing transcription of the 51-task v1.2 planning snapshot.
 - Implementation Handoff v1.0.1 — 07 Dec 2026.
 - README Handoff Pack v1.2 — prepared 07 Dec 2026; extracted from the handoff ZIP.
 - Detailed Design & Implementation Roadmap v1.0 — supporting planning history only.
