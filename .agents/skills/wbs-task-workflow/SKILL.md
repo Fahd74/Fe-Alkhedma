@@ -32,7 +32,7 @@ For an identified WBS item:
 
 Do not read the Excel workbook tabs as Agent workflow inputs. The Markdown Task Register is the execution source. Do not create a separate task-context Markdown file for each WBS item. Assemble a temporary Task Execution Brief in the current session.
 
-If the user omitted the WBS ID, ask for that ID. For implementation or repository changes, a valid WBS ID and identifiable human Owner are mandatory.
+If the user omitted the WBS ID for task-specific implementation or task-scoped repository changes, ask for that ID. Such work requires an identifiable human Owner. Do not invent a WBS assignment for informational questions or for framework maintenance explicitly authorized by `/AGENTS.md` or a direct human instruction; follow the relevant delegated authorization and keep the change inside its stated scope.
 
 ## 3. Verify dependencies and gates
 
