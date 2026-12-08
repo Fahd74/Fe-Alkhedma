@@ -68,7 +68,7 @@ Examples: "Complete FL-AUTH-01", "Implement FL-AUTH-01", "خلصلي تاسك FL
 - Only an explicit execution intent (for example, "implement", "finish", or "خلصلي") authorizes ordinary in-scope code edits, subject to all rules and gates above.
 - If the user's intent remains genuinely ambiguous, ask one concise clarification before taking an action that would modify files.
 
-## 11. Source-of-truth and conflict handling
+## 3. Source-of-truth and conflict handling
 
 Follow the document authority and conflict-resolution rules in docs/agent/START_HERE.md.
 
@@ -78,7 +78,7 @@ Follow the document authority and conflict-resolution rules in docs/agent/START_
 - When authoritative sources conflict and the documented hierarchy does not resolve the conflict, stop the affected work. Report the exact sections/statements, explain the implementation impact, and request a Project Owner / Technical Lead decision.
 - Never silently update requirements, architecture, data contracts, APIs, security boundaries, WBS ownership, dependencies, or scope.
 
-## 3. Scope and change control
+## 4. Scope and change control
 
 - Implement only the assigned WBS task and its approved scope.
 - Do not add deferred, excluded, Production-only, or convenience features to the MVP.
@@ -87,7 +87,7 @@ Follow the document authority and conflict-resolution rules in docs/agent/START_
 - Do not perform destructive actions, data migrations, secret/configuration changes, production operations, live deployments, or security-policy changes without explicit human authorization and the applicable gate.
 - If an implementation detail is genuinely unspecified, inspect existing approved patterns first. Do not turn a guess into a permanent contract.
 
-## 4. Binding project guardrails
+## 5. Binding project guardrails
 
 These are high-impact reminders, not a replacement for the SRS, Scope Baseline, or Architecture document. Consult the relevant authoritative sections before implementation.
 
@@ -133,7 +133,7 @@ These are high-impact reminders, not a replacement for the SRS, Scope Baseline, 
 - Figma UI/UX is complete. Implement the approved Design System and reusable components; do not redesign screens or invent a new design direction unless the assigned task explicitly authorizes it.
 - Read the SRS and Scope Baseline for exact image, chat, review, account, and other MVP rules. Do not infer limits from this summary.
 
-## 5. Execution protocol
+## 6. Execution protocol
 
 For each implementation task:
 
@@ -148,7 +148,7 @@ For each implementation task:
 
 Do not bypass a dependency or mandatory gate. Report blockers against the exact WBS ID or gate and state what evidence is missing.
 
-## 6. Repository and collaboration rules
+## 7. Repository and collaboration rules
 
 - Inspect before creating: do not duplicate an existing file, module, configuration, workflow, or convention.
 - Preserve unrelated changes. Never overwrite work merely because it differs from the Agent's expectation.
@@ -157,7 +157,7 @@ Do not bypass a dependency or mandatory gate. Report blockers against the exact 
 - Do not commit generated build artifacts, local caches, IDE state, temporary files, secrets, or machine-specific configuration unless explicitly required by an approved task.
 - Keep agent-context files concise and navigational. Reference source documents instead of copying large sections into multiple places.
 
-## 7. Security and secrets
+## 8. Security and secrets
 
 - Never commit credentials, service-account files, private keys, access tokens, passwords, signing keys, or real user data.
 - Do not ask a user to paste secrets into source files, prompts, or committed configuration.
@@ -166,7 +166,7 @@ Do not bypass a dependency or mandatory gate. Report blockers against the exact 
 - Treat account, booking, address, chat, and media data as protected. Preserve participant and owner isolation.
 - Before adding project reference documents or other non-code materials, consider the repository's visibility and confirm that the material is suitable for public disclosure.
 
-## 8. Evidence and truthful status reporting
+## 9. Evidence and truthful status reporting
 
 Use precise statuses:
 
@@ -186,7 +186,7 @@ Rules:
 - Planning target dates are not completion evidence.
 - The Agent may recommend completion; only the human Owner and required reviewer accept the task.
 
-## 9. Required completion report
+## 10. Required completion report
 
 At the end of a task, report:
 
@@ -204,7 +204,7 @@ At the end of a task, report:
 
 The Agent assists the human Owner. It does not own a WBS task, approve its own output, or independently authorize a scope, architecture, API, data, or security change.
 
-## 10. Agent Context Framework maintenance
+## 11. Agent Context Framework maintenance
 
 The shared Agent Context Framework lives under docs/agent/, with this file at the repository root.
 
