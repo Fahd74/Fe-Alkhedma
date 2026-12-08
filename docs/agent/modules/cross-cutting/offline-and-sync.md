@@ -3,7 +3,7 @@
 **Version:** 0.1  
 **Baseline date:** 08 December 2026  
 **Status:** Approved design baseline; implementation and verification pending. Logout cache/draft retention policy remains an open Project Owner decision.  
-**Canonical sources:** Architecture v1.0.1 EN Sections 13, 21–22; Task Board v1.2 Offline & Sync sheet and WBS; SRS v2.1; MVP Scope Baseline v1.1; Handoff v1.0.1.
+**Canonical sources:** Architecture v1.0.1 EN Sections 13, 21–22; SRS v2.1; MVP Scope Baseline v1.1; Handoff v1.0.1. This context consolidates the approved Offline & Sync execution detail previously maintained in the workbook; Agent execution does not require that spreadsheet sheet.
 
 > Offline is a limited productivity mode, not a second authoritative system. The server remains the source of truth. Local persistence is restricted to encrypted read-only cache and unsent user drafts.
 
@@ -87,7 +87,7 @@ The following are the approved logical read-cache categories:
 
 ### Logical table baseline
 
-The Architecture and Task Board define these logical local tables:
+Architecture v1.0.1 Section 22 defines these logical local tables:
 
 - `cached_provider_summaries`
 - `cached_search_pages`
@@ -100,7 +100,7 @@ The Architecture and Task Board define these logical local tables:
 - `draft_media`
 - `sync_metadata`
 
-Preserve the approved logical keys and `owner_uid` scoping from Architecture Section 22 and the Task Board Offline & Sync sheet. Do not treat this list as completed migrations or invent divergent field/key definitions.
+Preserve the approved logical keys and `owner_uid` scoping from Architecture v1.0.1 Section 22. Do not treat this list as completed migrations or invent divergent field/key definitions.
 
 ## 4. Cache freshness and refresh behavior
 
@@ -220,7 +220,7 @@ No feature may introduce an offline business-write queue or automatic replay.
 
 ## 8. WBS and execution gates
 
-Relevant WBS IDs — always verify current Owner, dependencies, deliverables, acceptance criteria, and status in Task Board v1.2:
+Relevant WBS IDs — verify current Owner, dependencies, deliverables, acceptance criteria, and status in [`TASK_REGISTER.md`](../../TASK_REGISTER.md):
 
 - `FL-OFF-01` — Drift logical schema/migrations and encrypted persistence.
 - `FL-OFF-02` — Cache TTL, refresh coordinator, stale-draft conflict flow.
@@ -274,7 +274,7 @@ The Offline Gate requires Drift schema/migrations, SQLCipher/Keystore integratio
 ## 11. Change traceability
 
 - **Architecture v1.0.1 EN:** Sections 13, 21, and 22.1–22.6.
-- **Task Board v1.2:** Offline & Sync sheet; `FL-OFF-01`, `FL-OFF-02`, `INT-OFF-01`, `TEST-OFF-01`, `TEST-REG-01`, `READY-01`.
+- **[`TASK_REGISTER.md`](../../TASK_REGISTER.md):** `FL-OFF-01`, `FL-OFF-02`, `INT-OFF-01`, `TEST-OFF-01`, `TEST-REG-01`, `READY-01` and their current task records.
 - **SRS v2.1:** Section 12 (Offline, synchronization, retry, consistency, performance, and compatibility requirements).
 - **MVP Scope Baseline v1.1:** BR-18 and Offline scope boundaries.
 - **Handoff v1.0.1:** Sections 2, 8–10 and Offline Gate requirements.
