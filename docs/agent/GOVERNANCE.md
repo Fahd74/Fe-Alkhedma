@@ -11,7 +11,8 @@
 
 - Exactly one named human Owner is assigned to each WBS ID. No shared ownership and no buddy assignment.
 - The human Owner is accountable for understanding the requirements, executing the task, testing, fixing defects, preparing evidence and completing the task-level self-review.
-- Codex / an AI Agent may scaffold, implement, inspect, test and report within the assigned task, but it is not a WBS Owner and cannot accept the work.
+- Codex / Antigravity / OpenCode / another AI Agent may scaffold, implement, inspect, test and report within the assigned task, but it is not a WBS Owner and cannot accept the work.
+- Before the first WBS implementation task through each member's distinct Agent/GitHub authentication route, complete the read-only GitHub Agent Permissions Check in [GITHUB_AGENT_PERMISSIONS_CHECK.md](GITHUB_AGENT_PERMISSIONS_CHECK.md). The first real task handoff then verifies push, PR creation and Fahd74 review request; do not create a dummy PR.
 - Fahd acts as Technical Lead and performs cross-module / security-sensitive review and final project review. Every WBS implementation task must be delivered through a dedicated task branch and a Pull Request targeting `main`, with GitHub reviewer `Fahd74` requested. The PR remains open for his review; an implementation Agent/contributor must not approve or merge it. If Fahd is the PR author, the Project Owner must designate an alternate human reviewer. The final release Go/No-Go is a human decision.
 - `TEST-E2E-01` is assigned to Fahd in the current task-register baseline; this supersedes an earlier draft allocation to Omnia.
 - Do not reassign an Owner or split/shared-own a task without an approved Project Owner change and an update to [TASK_REGISTER.md](TASK_REGISTER.md).
