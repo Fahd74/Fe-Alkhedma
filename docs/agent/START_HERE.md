@@ -138,7 +138,7 @@ The Task Board is the execution register. Do not create competing task status or
 
 ## 8. Context framework map
 
-The shared framework is organized as follows. All ten Backend contexts listed below are present. Five cross-cutting contexts are also available; the remaining cross-cutting and Flutter feature contexts are still planned until their files are created.
+The shared framework is organized as follows. All ten Backend and all six cross-cutting contexts listed below are present. The Authentication & Onboarding and Customer Profile Flutter contexts are also available; the remaining six of the eight Flutter feature contexts are planned.
 
 - `/AGENTS.md` — repository-wide agent operating rules.
 - `docs/agent/START_HERE.md` — this entry point and project reference map.
@@ -165,6 +165,9 @@ The shared framework is organized as follows. All ten Backend contexts listed be
 - [`cross-cutting/offline-and-sync.md`](modules/cross-cutting/offline-and-sync.md) — encrypted Drift cache, account isolation, freshness, drafts, explicit retry, and conflict review.
 - [`cross-cutting/media-and-storage.md`](modules/cross-cutting/media-and-storage.md) — Flutter compression, private Supabase upload/download, attachment boundaries, and media cleanup.
 - [`cross-cutting/design-system-and-localization.md`](modules/cross-cutting/design-system-and-localization.md) — Figma implementation, reusable components, Arabic-only RTL, and accessibility semantics.
+- [`cross-cutting/testing-and-observability.md`](modules/cross-cutting/testing-and-observability.md) — Test pyramid, Firebase Emulator strategy, performance verification, structured logs, health checks, and quality evidence.
+- [`flutter/authentication-and-onboarding.md`](modules/flutter/authentication-and-onboarding.md) — Flutter registration, email OTP verification, email/password sign-in and password recovery.
+- [`flutter/customer-profile.md`](modules/flutter/customer-profile.md) — Customer profile, default address, privacy, profile media and offline boundaries.
 - Additional backend, Flutter, and cross-cutting context files — load only when present and relevant to the task.
 - `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
