@@ -16,12 +16,13 @@
 7. Identify the exact WBS ID and its single human Owner in the current `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled`.
 8. Read that task's dependencies, deliverables, acceptance criteria, and applicable gates.
 9. Read the relevant sections of the authoritative project references below. Read full documents when the task crosses domains or boundaries are unclear.
-10. Use [`modules/README.md`](modules/README.md) to identify and load only the applicable Backend, Flutter, and cross-cutting module contexts. For the exact WBS ID, also check the task-context directory and load the matching task file when one exists; currently, [SH-BE-01](tasks/SH-BE-01.md) is available. Task context never replaces the Task Board.
-11. Inspect the current repository, implementation, tests, configuration, and Git state before changing anything.
+10. Use [`modules/README.md`](modules/README.md) to identify and load only the applicable Backend, Flutter, and cross-cutting module contexts.
+11. Follow [`EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) to assemble a concise task execution brief on demand from the exact current Task Board row, relevant Task Board sheets, selected module contexts, and authoritative sources. Do not look for or create a separate task-context file per WBS item.
+12. Inspect the current repository, implementation, tests, configuration, and Git state before changing anything.
 
 For informational questions that do not change project files, use the relevant available sources without inventing a WBS assignment. For implementation or repository changes, a valid WBS ID and identifiable human Owner are mandatory. If required source material or task details are unavailable, report the exact gap; do not invent them.
 
-If an Agent does not automatically discover `AGENTS.md`, explicitly provide both `AGENTS.md` and this file, plus the applicable module/task context.
+If an Agent does not automatically discover `AGENTS.md`, explicitly provide both `AGENTS.md` and this file, plus only the applicable shared and module contexts. Build the task execution brief from the Task Board at runtime.
 
 ## 2. Canonical project references
 
@@ -176,7 +177,7 @@ The shared framework is organized as follows. All ten Backend and all six cross-
 - [`flutter/notifications.md`](modules/flutter/notifications.md) — Post-login Android permission, device-token lifecycle and authorized push routing.
 - Additional backend, Flutter, and cross-cutting context files — load only when present and relevant to the task.
 - [docs/agent/tasks/SH-BE-01.md](tasks/SH-BE-01.md) — SH-BE-01 repository baseline and Flask Backend foundation execution guide.
-- `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item when one has been created.
+- **Task execution brief (runtime only):** assembled from the current Task Board row, relevant supplemental sheets, applicable module contexts, authoritative sources, and required quality gates. It is working context, not a separate maintained file or source of truth.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
 
-Keep the shared core identical for all team members. Give each Agent the shared core plus only the applicable module and task context. Update derived context when an authoritative source changes; record the source/version used. Never allow derived context to become a competing source of truth.
+Keep the shared core identical for all team members. Give each Agent the shared core plus only the applicable module contexts. Generate the task execution brief on demand from the current Task Board and approved sources; do not create/maintain a separate file per WBS item. Update reusable derived context when an authoritative source changes; record the source/version used. Never allow derived context to become a competing source of truth.
