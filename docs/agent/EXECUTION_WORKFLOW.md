@@ -27,11 +27,39 @@ Before making project changes, the Agent must:
 3. Read `DOCUMENT_AUTHORITY.md` before resolving a requirements/scope/architecture interpretation or conflict.
 4. Read the relevant portions of `PROJECT_CONTEXT.md`, `ARCHITECTURE_GUARDRAILS.md`, and `ENGINEERING_STANDARDS.md`.
 5. Locate the current Task Board and identify the exact WBS ID and its single human Owner.
-6. Read the WBS row and applicable sheet(s): dependencies, deliverable, acceptance criteria, Definition of Done, start gate, Codex support and relevant Governance/Offline/API details.
-7. Read the authoritative SRS, Scope Baseline and Architecture sections needed for that task.
-8. Inspect the actual repository structure, Git status, tests, manifests, existing patterns, environment templates and current branch before editing.
+6. Read the exact WBS row and extract its task title, Owner, dependencies, deliverable, acceptance criteria, Definition of Done, start gate, Codex support, planning target date, and status.
+7. Inspect only the applicable Task Board supplements/sheets (for example Governance & Delivery Milestones, API, or Offline) needed to understand this task's constraints and gates.
+8. Read the relevant authoritative SRS, Scope Baseline, Architecture and applicable shared Agent guidance.
+9. Use `docs/agent/modules/README.md` to select only the Backend, Flutter and cross-cutting module contexts relevant to the task.
+10. Assemble the temporary task execution brief described in Section 2.1; do not search for or create a separate task-specific Markdown file.
+11. Inspect the actual repository structure, Git status, tests, manifests, existing patterns, environment templates and current branch before editing.
 
 For an informational question that does not change project files, answer from relevant sources without inventing a WBS assignment. For implementation, tests, or repository changes, a valid WBS ID and named human Owner are mandatory. If either is missing or cannot be verified, stop before changing code and request direction.
+
+
+### 2.1 Build the task execution brief on demand
+
+Do not maintain a separate task-context file for each WBS item. The Task Board already contains the task register, and the reusable module/shared contexts already contain the knowledge that applies across tasks. Combine the relevant pieces when work begins.
+
+For the selected WBS task, create a concise brief in the current Agent prompt/session using this sequence:
+
+1. **Extract the task record.** Use the current Task Board row as-is for WBS ID, title, workstream, single human Owner, dependencies, deliverable, acceptance criteria, Definition of Done, start gate, status, and Codex-support guidance. Record the target date as a planning target only.
+2. **Read relevant Task Board supplements.** Inspect other sheets/sections only when applicable—for example Governance & Delivery Milestones for shared gates, API details for contract work, or Offline & Sync details for offline tasks. Do not load or reproduce every sheet for every task.
+3. **Select reusable module knowledge.** Use `docs/agent/modules/README.md` to choose the relevant Backend module(s), Flutter feature(s), and cross-cutting context(s). A task may need multiple contexts; load only those that materially apply.
+4. **Apply authoritative rules.** Read the relevant SRS and Scope Baseline sections for behavior/scope, Architecture sections for technical design, and the relevant Open Decisions, Engineering Standards, Execution Workflow, and Quality Gates entries.
+5. **Check dependencies and gates.** Verify predecessor completion and required evidence from actual artifacts/status, not a target date, assumption, or informal statement.
+6. **Compose the brief.** Include only:
+   - Task objective and WBS identity / human Owner.
+   - Deliverable, acceptance criteria, and Definition of Done.
+   - In-scope / out-of-scope boundaries.
+   - Dependencies and applicable gate state, including missing evidence.
+   - Relevant module/domain ownership and approved technical constraints.
+   - Open decisions, unverified assumptions, blockers, and approval needs.
+   - Intended inspection areas, implementation sequence, tests, and evidence for handoff.
+
+**Do not persist or duplicate it as another project file.** It is working context for the active execution only. The Task Board remains authoritative for all task-record fields; canonical project documents remain authoritative for requirements, scope and architecture; module contexts remain reusable guidance. The generated brief cannot approve a decision, alter task scope, reassign an Owner, change dependencies, or accept a task.
+
+If the Task Board row or a required source is incomplete, inconsistent, or unavailable, report the exact missing information and stop only the affected work. Never invent acceptance criteria, contracts, technical behavior, dependencies, or status. Rebuild the brief when the Task Board, approved project sources, task assignment, or dependency evidence changes.
 
 ## 3. Task readiness / pre-flight
 
