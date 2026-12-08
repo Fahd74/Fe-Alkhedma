@@ -17,6 +17,10 @@ Skills are procedural helpers, not new sources of product or architecture author
 | WBS Task Workflow | `.agents/skills/wbs-task-workflow/SKILL.md` | Explain, plan, implement, or review a task from `TASK_REGISTER.md` using project dependencies, gates, module contexts, and completion reporting. |
 | Simplify | `.agents/skills/simplify/SKILL.md` | Focused, behavior-preserving simplification of in-scope code when requested or when a clear low-risk cleanup is useful. |
 | Superpowers Project Adapter | `.agents/skills/superpowers-project-adapter/SKILL.md` | Applies project-specific WBS, scope, gate, and team-ownership guardrails when upstream Superpowers is installed and relevant. |
+| Firebase Security Review | `.agents/skills/firebase-security-review/SKILL.md` | Reviews Firebase Auth, Firestore access, Security Rules, Backend authorization, privacy, and Emulator security-gate evidence. |
+| API Contract & Integration | `.agents/skills/api-contract-integration/SKILL.md` | Keeps Flask/Flutter contracts, envelopes, DTOs, pagination, idempotency, version conflicts, and integration tests aligned. |
+| Flutter RTL & Design System | `.agents/skills/flutter-rtl-design-system/SKILL.md` | Implements approved Figma and Design System in Arabic RTL with accessibility and Android verification, without redesign. |
+| Offline Cache & Draft Safety | `.agents/skills/offline-cache-draft-safety/SKILL.md` | Protects Drift/SQLCipher persistence, cache TTLs, UID isolation, drafts, explicit submission, and conflict behavior. |
 
 ### Automatic activation
 
@@ -71,18 +75,11 @@ Superpowers is useful as a set of optional engineering methods. Apply methods pr
 - Do not claim completion without the verification evidence required by `AGENTS.md` and `QUALITY_GATES.md`.
 - The human task Owner and required reviewer retain acceptance authority.
 
-## 5. Additional project-specific Skills worth considering later
+## 5. Future Skill additions
 
-Do not add a large catalogue of overlapping Skills. Add a new one only when the team repeatedly performs that workflow and the skill can be validated against project sources.
+The four project-specific candidates previously listed in this section have now been added as shared Skills in `.agents/skills/` and are included in the inventory above.
 
-| Candidate | Priority | Why it may help |
-|---|---|---|
-| Firebase Security Rules & Authorization Review | High | Protects the approved Flutter direct-read allowlist, Firebase Auth identity, role/status checks, owner/participant isolation, and Emulator Gate. |
-| API Contract & Integration Testing | High | Keeps Flask API envelopes, DTOs, idempotency, expectedVersion, pagination, and Flutter API client behavior aligned. |
-| Flutter Arabic RTL & Design-System Implementation | Medium | Helps implement completed Figma screens with approved tokens/components, Arabic RTL, accessibility, and widget tests without redesign. |
-| Offline Cache & Draft Safety Review | Medium | Protects SQLCipher/Keystore, owner_uid isolation, cache TTLs, explicit draft submission, and prohibition on automatic business-write replay. |
-
-These are proposals only; they are not yet approved or installed Skills. Their requirements must continue to come from the canonical Architecture, SRS, Scope Baseline, and approved decisions.
+Do not add a large catalogue of overlapping Skills. Consider further Skills only when the team repeatedly performs a distinct workflow that is not already covered. Any future Skill must remain procedural, cite the correct project source of truth, and be tested against actual project tasks before becoming a team standard.
 
 ## 6. Maintenance
 
