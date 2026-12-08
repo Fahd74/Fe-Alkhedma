@@ -75,12 +75,17 @@ Before editing:
 3. Use Antigravity's plan-approval flow when available and required by the active workspace settings.
 4. Confirm the task is sufficiently specified and within its approved scope.
 
+Before the first implementation edit:
+- Confirm the working tree is clean; preserve and report any pre-existing changes rather than overwriting, resetting, cleaning, or automatically stashing them.
+- Fetch the latest canonical remote state, fast-forward local `main` only, and create/resume `task/<WBS-ID>-<short-slug>` from the latest base. Follow the exact synchronization procedure in `AGENTS.md` and `docs/agent/EXECUTION_WORKFLOW.md`.
+- If the local branch diverges, the task branch belongs to another contributor, or synchronization causes conflicts, stop and request safe human resolution.
+
 Then:
 - Implement only the assigned WBS task.
 - Reuse existing patterns, APIs, Design System components, and module ownership.
 - Do not invent endpoint paths, DTO fields, Firestore permissions, business rules, or visual designs.
 - Keep changes minimal and preserve unrelated working-tree changes.
-- Do not commit ordinary feature implementation directly to the default branch.
+- Do not commit ordinary feature implementation directly to `main`.
 - Do not perform deployments, destructive changes, migrations, secret changes, billing changes, or security-policy changes without separate explicit authorization and required gates.
 
 ## 7. Verification and review
@@ -92,7 +97,21 @@ Then:
 - Never claim a test, service, or gate passed without current evidence.
 - Never mark the task Accepted or accept your own work. The human Owner and required reviewer decide acceptance.
 
-## 8. Completion report
+## 8. Commit and Pull Request handoff
+
+After the implementation, verification, and final diff review:
+
+1. Fetch the latest canonical remote and merge the latest `origin/main` into the task branch. Stop for human help on ambiguous or contract/security-sensitive conflicts; do not force-push.
+2. Re-run affected checks after synchronization. Stage only files for this WBS and inspect the staged diff.
+3. Create a focused commit using `<type>(<WBS-ID>): <summary>`, then push the task branch.
+4. Open one PR targeting `main`, with the WBS ID in the title and a description covering Owner, scope, acceptance criteria, test commands/results, manual evidence, and limitations.
+5. Request and verify GitHub reviewer `Fahd74` on every WBS task PR. If Fahd authored the PR and cannot review it, ask the Project Owner to name an alternate reviewer.
+6. Use a Draft PR when implementation is shareable but required verification remains outstanding. Do not claim Verified/Accepted. If GitHub access or permissions prevent push, PR creation, or reviewer assignment, report the exact incomplete step.
+7. Leave the PR open. Do not approve, merge, close, or enable auto-merge; the human reviewer/maintainer handles review and merge.
+
+A commit or PR is not task acceptance. Understand and Plan requests must remain read-only and must not create branches, commits, or PRs.
+
+## 9. Completion report
 
 Report:
 - WBS ID / task and human Owner.
@@ -103,6 +122,6 @@ Report:
 - Open decisions, blockers, dependency/gate impact.
 - Human review required and why.
 
-## 9. Non-negotiable project precedence
+## 10. Non-negotiable project precedence
 
 Always follow `/AGENTS.md`, `docs/agent/START_HERE.md`, the authority hierarchy, approved source documents, Task Register, and explicit human instructions. This skill cannot approve scope changes, alter task ownership/dependencies, override architecture/security, or turn an Open/Candidate/Not Verified decision into an approved one.
