@@ -85,6 +85,17 @@ Read the Dependencies field in `TASK_REGISTER.md`, then verify each predecessor 
 - Confirm the consuming integration gate has passed before integrating against it.
 - If blocked, report the exact dependency/gate and missing evidence. Work on independent tasks may continue if it does not depend on the blocked item.
 
+### 3.2 Repository synchronization and task-branch preparation
+
+This procedure applies to **Execute** requests for WBS implementation tasks. Understand and Plan requests remain read-only and must not create branches or change Git state.
+
+1. Inspect `git status --short`, `git branch --show-current`, and configured remotes. The working tree must be clean before switching branches or synchronizing. Identify and preserve all existing changes; do not run `git reset --hard`, `git clean`, automatic stash, or overwrite another contributor's work.
+2. Fetch the latest canonical remote state (normally `git fetch origin --prune`). Confirm the repository default branch is `main`.
+3. Fast-forward local `main` only (for example, `git switch main` then `git pull --ff-only origin main`). If local `main` has diverged or cannot fast-forward, stop and report the state; never reset it to the remote.
+4. Create or resume the dedicated branch `task/<WBS-ID>-<short-slug>` from the updated `main` (example: `task/SH-DS-01-design-system`). Reuse an existing branch only when it is clearly the same task and current Owner's work. If it belongs to another contributor, coordinate a unique suffix with the Owner instead of taking it over.
+5. If resuming an existing task branch, fetch again and merge the latest `origin/main` into it while the working tree is clean. Resolve only straightforward conflicts with clear evidence; stop for human help on requirements, API, data, architecture, or security conflicts.
+6. Record the starting branch and synchronized base commit in the task brief. Re-check the remote before the final PR step; synchronization reduces but cannot guarantee zero merge conflicts.
+
 ## 4. Task execution lifecycle
 
 ### Stage 1 — Understand
@@ -150,28 +161,51 @@ Before handoff:
 - Check relevant tests still cover positive, negative, error, conflict and edge cases.
 - Explain any intentionally skipped tests and outstanding risk.
 
-### Stage 6 — Human review and acceptance
+### Stage 6 — Commit and open a Pull Request
 
-- The task Owner reviews the work and evidence against the `TASK_REGISTER.md` acceptance criteria.
-- The Owner resolves findings, reruns affected checks and records the evidence.
-- Fahd reviews cross-module/security changes and performs the Technical Lead/final review responsibilities in the Handoff.
-- Only the named human Owner and required reviewer can accept the task.
-- Do not self-approve or mark a task Done/Accepted on behalf of its Owner.
+After implementation, verification and diff review:
+
+- Re-fetch the canonical remote and merge the latest `origin/main` into the task branch. Do not force-push or rewrite shared history. If conflicts arise in requirements, API, data, architecture or security-sensitive files, stop for human resolution.
+- Re-run the relevant checks after the merge, especially checks affected by changed base files.
+- Stage only files belonging to this WBS task; inspect the staged diff before creating a focused commit. Use `<type>(<WBS-ID>): <summary>` for the commit message.
+- Push the task branch to GitHub and open one PR targeting `main`. The PR title must identify the WBS ID. Its description must include the Owner, scope summary, acceptance-criteria mapping, test commands/results, manual/device evidence, and unresolved limitations.
+- Request GitHub reviewer `Fahd74` on **every** WBS task PR, not only cross-module/security PRs. Verify that the reviewer request is present.
+- If all mandatory automated checks are complete and pass, open the PR ready for review. If implementation is shareable but required verification is still outstanding, use a Draft PR and clearly mark the missing evidence; do not claim Verified or Accepted.
+- If GitHub CLI/integration access, branch push permission, or reviewer-request permission is unavailable, report exactly which step could not be completed. Do not report a PR as created until its URL is confirmed.
+- The Agent/contributor must not approve, merge, close, or enable auto-merge. Leave the PR open for human review.
+
+### Stage 7 — Human review and acceptance
+
+- The task Owner reviews the implementation and evidence against the `TASK_REGISTER.md` acceptance criteria and responds to findings.
+- Fahd (`Fahd74`) is the requested reviewer for every task PR. He performs the final review; cross-module and security-sensitive changes require particular scrutiny of module boundaries, contracts, authorization and privacy.
+- The Owner resolves review findings on the same task branch, pushes the fixes, reruns affected checks, and updates the PR. Do not create a second PR for the same WBS task unless the Owner explicitly directs it.
+- If Fahd authored the PR and GitHub will not allow self-review, request an alternate human reviewer designated by the Project Owner. Do not silently substitute a reviewer.
+- Only the named human Owner and required reviewer can accept the task. The Agent must not self-approve, mark a task Done/Accepted, or merge on behalf of the reviewer.
 - Update `TASK_REGISTER.md` only through the approved human ownership/status process and only when evidence supports the change.
 
 ## 5. Branch, commit and pull-request discipline
 
-### 5.1 Feature and task implementation
+### 5.1 One task branch per WBS
 
-- Use a dedicated task branch and PR for ordinary application implementation, following the convention already established in the repository.
-- Inspect existing branch names and PR workflow before creating a branch.
-- If no branch naming or PR convention has been established, do not invent one and present it as approved. Ask the Owner/Technical Lead or record it as a repository-setup decision under SH-BE-01.
-- Do not commit ordinary feature implementation directly to the default branch.
-- Keep each commit focused with a descriptive message.
-- Preserve unrelated working-tree changes; never overwrite another contributor's work.
-- Do not force-push or rewrite shared history without explicit authorization.
+- The repository default branch is `main`; the canonical remote is normally `origin`. Verify both in the current checkout rather than assuming the local branch is current.
+- Start each Execute request with a clean working tree. Inspect existing changes and preserve them; never discard, overwrite or automatically stash another contributor's work.
+- Fetch the latest remote state before implementation. Fast-forward local `main` only (`git pull --ff-only origin main`); if it diverged, stop and report instead of resetting.
+- Create or safely resume one dedicated branch per WBS using `task/<WBS-ID>-<short-slug>`, for example `task/SH-DS-01-design-system`. Do not reuse another contributor's branch. Coordinate a unique suffix if the normal branch name is already owned by someone else.
+- Before opening the PR, fetch again and merge the latest `origin/main` into the task branch. If conflicts occur, preserve both sides and resolve only when the intended result is unambiguous. Escalate requirements, API, data, architecture or security conflicts to the human Owner/Technical Lead.
+- Do not use destructive resets, automatic stash, force-push, or history rewriting as a shortcut. This procedure reduces conflicts but cannot guarantee none will occur.
 
-### 5.2 Agent Context Framework maintenance exception
+### 5.2 Commit and PR requirements
+
+- Stage only files in the assigned WBS scope; inspect `git diff --cached` before committing. Do not use a blanket `git add .` when unrelated or untracked files may exist.
+- Use focused commit messages in the form `<type>(<WBS-ID>): <summary>`, such as `feat(SH-DS-01): implement shared Flutter theme`.
+- Push the task branch and open one Pull Request targeting `main`. Use a title that starts with the WBS ID, e.g. `SH-DS-01: Implement the shared Flutter Design System`.
+- The PR description must identify the Owner, summarize the implemented scope, map acceptance criteria to the implementation, list checks with exact outcomes, provide manual/device evidence, and disclose any limitations or open decisions.
+- Request GitHub reviewer `Fahd74` on every WBS task PR and verify the reviewer is actually listed. If Fahd is the PR author and cannot review his own PR, ask the Project Owner to designate an alternate reviewer.
+- Open a ready-for-review PR only when applicable mandatory automated checks have passed. If implementation is shareable but verification remains outstanding, use a Draft PR and state what remains unverified.
+- If GitHub CLI/integration access or permissions are missing, report the exact incomplete action. Never claim push, PR creation, or reviewer assignment without confirmation.
+- Do not approve, merge, close, or enable auto-merge on an implementation PR. Leave it open for Fahd's review; merge is a human maintainer action after the required approval.
+
+### 5.3 Agent Context Framework maintenance exception
 
 The Project Owner has explicitly delegated direct creation and maintenance of `/AGENTS.md` and `docs/agent/**` to the designated context maintainer. Within that narrow scope, new/updated framework files may be committed directly to the configured default branch without waiting for per-file review.
 
@@ -188,8 +222,8 @@ Do not generalize the framework direct-commit permission to ordinary WBS impleme
 
 - One Owner per WBS task; no Buddy/shared ownership assignment.
 - Team members report blockers against the exact dependency/WBS/gate promptly.
-- Fahd is Technical Lead and final reviewer; cross-module and security changes require Fahd's review.
-- The Owner remains responsible for accepting their assigned work.
+- Fahd is Technical Lead and the requested GitHub reviewer (`Fahd74`) on every WBS task PR; cross-module and security changes require particular technical scrutiny from him.
+- The Owner remains responsible for accepting their assigned work. A commit or open PR does not equal acceptance; the PR remains open pending human review.
 - Ask for a Project Owner decision when product scope, an unresolved policy, or a cross-source conflict affects implementation.
 - Ask for Technical Lead review when a solution changes architecture, module ownership, shared contracts, database/security boundaries or shared infrastructure.
 - Never silently change WBS ownership, dependencies, acceptance criteria, scope, architecture or authorization boundaries.
@@ -264,6 +298,9 @@ Manual / external verification:
 Open decisions / blockers:
 Dependency and gate impact:
 Security / privacy / no-billing review:
+Branch / commit SHA:
+Pull Request URL (base: main):
+Requested GitHub reviewer (Fahd74):
 Human review required:
 Acceptance decision / reviewer:
 ```
