@@ -5,7 +5,7 @@
 **Baseline date:** 08 December 2026  
 **Purpose:** Help each team member and AI Agent load only the module-specific context needed for an assigned WBS task.
 
-> This is an index and authoring standard, not a replacement for the Architecture or Task Board. Module context files are derived navigation/implementation guides. They cannot create requirements, reassign ownership, freeze contracts, or override canonical documents.
+> This is an index and authoring standard, not a replacement for the Architecture or `TASK_REGISTER.md`. Module context files are derived navigation/implementation guides. They cannot create requirements, reassign ownership, freeze contracts, or override canonical documents.
 
 ## 1. How to use module context
 
@@ -22,7 +22,7 @@ Then load:
 - The relevant Backend module context.
 - The matching Flutter feature context if the task changes the mobile app.
 - Any cross-cutting context that is directly affected (API, Firebase/security, Media, Offline, design system, testing).
-- The exact WBS row and relevant supplemental sheets from the current Task Board; the execution workflow turns these into a temporary task brief.
+- The exact WBS record from `../TASK_REGISTER.md`; the execution workflow combines it with relevant governance, quality-gate and module references to create a temporary task brief.
 
 Do **not** load every module file by default. Use the task's WBS scope and dependency graph to determine which contexts are necessary. A cross-module task may require more than one module context and the applicable cross-cutting contracts.
 
@@ -80,9 +80,9 @@ Load these when a task crosses several features or changes a shared integration.
 
 ## 5. WBS and Owner lookup
 
-- Task identity, single human Owner, dependencies, deliverables, acceptance criteria, Definition of Done, start gate and status belong to the current Task Board.
+- Task identity, single human Owner, dependencies, deliverables, acceptance criteria, Definition of Done, start gate and status belong to the `TASK_REGISTER.md`.
 - Never copy a WBS assignment or Owner into this index as an alternative source of truth.
-- A module may be touched by multiple WBS tasks with different Owners. The Agent must identify the task's actual Owner from the current Task Board every time.
+- A module may be touched by multiple WBS tasks with different Owners. The Agent must identify the task's actual Owner from the `TASK_REGISTER.md` every time.
 - A single WBS task may require multiple module contexts. Loading a module file does not authorize work outside the assigned task.
 
 ## 6. Task execution context — assembled on demand
@@ -91,8 +91,8 @@ The framework does **not** maintain a separate context file for every WBS task. 
 
 For each assigned WBS item:
 
-1. Read its exact row in the current Task Board. Extract the WBS ID, task title, single human Owner, dependencies, deliverables, acceptance criteria, Definition of Done, start gate, and status. Treat target dates as planning information, not completion evidence.
-2. Inspect only the relevant supplementary Task Board sheets, such as Governance & Delivery Milestones, API, Offline, or other planning/acceptance details.
+1. Read its exact row in the `TASK_REGISTER.md`. Extract the WBS ID, task title, single human Owner, dependencies, deliverables, acceptance criteria, Definition of Done, start gate, and status. Treat target dates as planning information, not completion evidence.
+2. Consult only relevant Markdown references: `GOVERNANCE.md` for shared rules/milestones; `QUALITY_GATES.md` for gate evidence; `CODEX_PLAYBOOK.md` for Codex assistance; the Offline & Sync cross-cutting context for cache/draft/conflict behavior; and API/capability module contexts as applicable.
 3. Use the module index to select only the Backend, Flutter, and cross-cutting contexts required by that task.
 4. Consult the relevant SRS, MVP Scope Baseline, Architecture, Open Decisions, Engineering Standards, and Quality Gates sections.
 5. Assemble a concise execution brief in the current prompt/session containing:
@@ -104,16 +104,16 @@ For each assigned WBS item:
    - Relevant open decisions, unverified integrations, and blockers.
    - Files/areas to inspect, implementation approach, tests, and evidence to produce.
 
-The brief is a temporary working aid. Do not create one Markdown file per WBS task, duplicate the Task Board in another tracker, or treat the generated brief as a new source of truth.
+The brief is a temporary working aid. Do not create one Markdown file per WBS task, duplicate `TASK_REGISTER.md` in another tracker, or treat the generated brief as a new source of truth.
 
 **Authority remains separated:**
-- Task Board: what task exists, who owns it, its dependencies, deliverables, acceptance, and planned status/date.
+- `TASK_REGISTER.md`: what task exists, who owns it, its dependencies, deliverables, acceptance, and planning status/date.
 - SRS and Scope Baseline: required product behavior and MVP boundaries.
 - Architecture: approved technical/domain/security design and its maturity/open items.
 - Module contexts and shared Agent guidance: reusable knowledge and engineering guardrails.
 - Runtime execution brief: a concise assembly of the above for the selected task only.
 
-If a required Task Board row, dependency, source section, contract, or approval is unavailable or conflicting, report the exact gap; do not fill it with an assumption. Rebuild the brief when the task assignment, Task Board, approved sources, or dependency evidence changes.
+If a required `TASK_REGISTER.md` record, dependency, source section, contract, or approval is unavailable or conflicting, report the exact gap; do not fill it with an assumption. Rebuild the brief when the task assignment, `TASK_REGISTER.md`, approved sources, or dependency evidence changes.
 
 ## 7. Required structure for each module context
 
@@ -137,11 +137,11 @@ Every future module/feature context should use this structure. Omit sections tha
 ## 8. Authoring and maintenance rules
 
 - Use the canonical module/domain name from Architecture v1.0.1; do not invent a new owner boundary.
-- Keep a module context focused and concise. Link to the SRS/Architecture/Task Board instead of copying large sections.
+- Keep a module context focused and concise. Link to the SRS/Architecture/`TASK_REGISTER.md` instead of copying large sections.
 - Distinguish **Approved**, **Open**, **Candidate**, **Implementation Pending**, **Not Verified**, and **Not Tested**.
 - If an API/data/security detail is not frozen, label it open; do not present a guessed schema or DTO as approved.
 - Do not embed secrets, real user data, or private test credentials.
-- Do not duplicate a task's full acceptance criteria or Owner allocation; link to the Task Board row.
+- Do not duplicate a task's full acceptance criteria or Owner allocation; link to the `TASK_REGISTER.md` record.
 - Update a module context only when a relevant canonical source changes or new evidence is accepted.
 - If there is a conflict, follow [DOCUMENT_AUTHORITY.md](../DOCUMENT_AUTHORITY.md) and stop the affected work until resolved.
 - Shared module contexts must be identical for all team members; team-specific task prompts belong in `tasks/` or `team/` only where useful.
@@ -162,15 +162,18 @@ Create contexts in dependency/value order, not alphabetically:
 10. **Available:** Flutter Authentication & Onboarding; Customer Profile; Provider Setup; Discovery; Booking & Negotiation.
 11. **Available:** all eight Flutter feature contexts are present and linked above.
 
-No Flutter feature context remains in the planned list; the Agent must still follow current Task Board ownership, dependencies and implementation gates. Task execution context is assembled on demand as described in Section 6; it is not a separate file layer.
+No Flutter feature context remains in the planned list; the Agent must still follow `TASK_REGISTER.md` ownership, dependencies and implementation gates. Task execution context is assembled on demand as described in Section 6; it is not a separate file layer.
 
-This is a documentation order only. Actual implementation start order is controlled by Task Board dependencies and gates, not this list.
+This is a documentation order only. Actual implementation start order is controlled by `TASK_REGISTER.md` dependencies and `GOVERNANCE.md` gates, not this list.
 
 ## 10. Source references
 
 - Architecture v1.0.1 EN: Sections 5, 7–10 and Appendices.
 - SRS v2.1: product behavior and requirements by feature.
 - MVP Scope Baseline v1.1: included/deferred/excluded scope.
-- Task Board v1.2: WBS, Owner, dependency, deliverable and acceptance criteria.
+- [`../TASK_REGISTER.md`](../TASK_REGISTER.md): WBS, Owner, dependencies, deliverables and acceptance criteria.
+- [`../GOVERNANCE.md`](../GOVERNANCE.md): shared governance and delivery milestones.
+- [`../CODEX_PLAYBOOK.md`](../CODEX_PLAYBOOK.md): Codex test/review usage.
+- `cross-cutting/offline-and-sync.md`: Offline implementation guidance.
 - Handoff v1.0.1: gate, review and execution rules.
 - Read [START_HERE.md](../START_HERE.md), [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md), and [ARCHITECTURE_GUARDRAILS.md](../ARCHITECTURE_GUARDRAILS.md) before drafting a module context.
