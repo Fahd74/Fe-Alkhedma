@@ -18,11 +18,11 @@ Before making project implementation or repository changes:
 5. Read the relevant sections of the authoritative project references identified in START_HERE.md.
 6. Inspect the current repository, existing code, tests, configuration, and Git state before proposing or making changes.
 
-Load only the module-specific and task-specific context needed for the assigned work. Do not assume that a referenced document is available merely because its filename is listed. If an authoritative source or required task detail is unavailable, report the exact missing item and do not invent its content.
+Load only the shared and module-specific context needed for the assigned work. Build a concise task execution brief on demand from the exact Task Board row, relevant Task Board sheets, applicable module contexts, and authoritative project sources; do not require or create a separate task-context file for each WBS item. Do not assume that a referenced document is available merely because its filename is listed. If an authoritative source or required task detail is unavailable, report the exact missing item and do not invent its content.
 
 For an informational question that does not change project files or implementation, answer from the relevant available sources without inventing a WBS assignment. For implementation or repository changes, a valid WBS ID and identifiable human Owner are mandatory. If either is missing, stop before making changes and request direction.
 
-If an Agent does not automatically discover AGENTS.md, the human operator must explicitly provide this file and docs/agent/START_HERE.md, together with the applicable module and task files.
+If an Agent does not automatically discover AGENTS.md, the human operator must explicitly provide this file and docs/agent/START_HERE.md, together with only the applicable shared and module contexts. The task execution brief is assembled from the Task Board at runtime.
 
 ## 2. Source-of-truth and conflict handling
 
@@ -166,5 +166,5 @@ The shared Agent Context Framework lives under docs/agent/, with this file at th
 
 - Treat these files as the team's maintained execution guidance, not as independent sources of product requirements.
 - Update derived context when the authoritative project sources change; record which source/version caused the update.
-- Keep shared context identical for all team members. Use module-specific and task-specific files for relevant differences.
+- Keep shared context identical for all team members. Use module-specific files for reusable domain/feature knowledge. Derive task-specific execution guidance at runtime from the current Task Board row and applicable shared/module contexts; do not maintain one context file per WBS item.
 - The Project Owner has delegated direct creation and maintenance of framework files to the designated context maintainer. This authorization is limited to /AGENTS.md and docs/agent/**. It does not authorize application-code changes, edits to authoritative SRS/Baseline/Architecture/Task Board documents, deployments, secrets, destructive operations, or other repository administration.
