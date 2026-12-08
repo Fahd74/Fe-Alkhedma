@@ -13,16 +13,16 @@
 4. Read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) when a product/system overview is useful.
 5. For implementation, read [`ARCHITECTURE_GUARDRAILS.md`](ARCHITECTURE_GUARDRAILS.md) and [`ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md); read [`EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) before starting, branching, handing off, or reporting a task.
 6. Before implementing a task, check relevant entries in [`OPEN_DECISIONS.md`](OPEN_DECISIONS.md). Before defining or claiming a test/gate result, read [`QUALITY_GATES.md`](QUALITY_GATES.md).
-7. Identify the exact WBS ID and its single human Owner in the current `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled`.
+7. Identify the exact WBS ID and its single human Owner in [`TASK_REGISTER.md`](TASK_REGISTER.md).
 8. Read that task's dependencies, deliverables, acceptance criteria, and applicable gates.
 9. Read the relevant sections of the authoritative project references below. Read full documents when the task crosses domains or boundaries are unclear.
 10. Use [`modules/README.md`](modules/README.md) to identify and load only the applicable Backend, Flutter, and cross-cutting module contexts.
-11. Follow [`EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) to assemble a concise task execution brief on demand from the exact current Task Board row, relevant Task Board sheets, selected module contexts, and authoritative sources. Do not look for or create a separate task-context file per WBS item.
+11. Follow [`EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) to assemble a concise task execution brief from `TASK_REGISTER.md`, [`GOVERNANCE.md`](GOVERNANCE.md), [`QUALITY_GATES.md`](QUALITY_GATES.md), [`CODEX_PLAYBOOK.md`](CODEX_PLAYBOOK.md) when applicable, selected module contexts, and authoritative sources. Do not use spreadsheet tabs as Agent workflow inputs or create a separate task-context file per WBS item.
 12. Inspect the current repository, implementation, tests, configuration, and Git state before changing anything.
 
 For informational questions that do not change project files, use the relevant available sources without inventing a WBS assignment. For implementation or repository changes, a valid WBS ID and identifiable human Owner are mandatory. If required source material or task details are unavailable, report the exact gap; do not invent them.
 
-If an Agent does not automatically discover `AGENTS.md`, explicitly provide both `AGENTS.md` and this file, plus only the applicable shared and module contexts. Build the task execution brief from the Task Board at runtime.
+If an Agent does not automatically discover `AGENTS.md`, explicitly provide both `AGENTS.md` and this file, [`TASK_REGISTER.md`](TASK_REGISTER.md), and only the applicable shared/module references. Build the task execution brief from Markdown sources at runtime.
 
 ## 2. Canonical project references
 
@@ -33,13 +33,14 @@ The following are the canonical project documents. Their current approved copies
 | `Home_Services_Marketplace_SRS_English_v2.1.docx` | Authoritative functional and non-functional MVP requirements. |
 | `Home_Services_Marketplace_MVP_Scope_Baseline_English_v1.1.docx` | Approved MVP boundaries and deferred/Production-only scope. Read with the SRS. |
 | `Home_Services_Marketplace_System_Architecture_Design_v1.0.1_EN.docx` | Current reconciled technical, domain, data, API, security, Offline, and validation design. |
-| `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled.xlsx` | Execution register for 51 WBS IDs, single human Owners, dependencies, deliverables, gates, acceptance criteria, and target dates. |
+| [`docs/agent/TASK_REGISTER.md`](TASK_REGISTER.md) | Agent-facing execution register for all 51 WBS IDs, single human Owners, dependencies, deliverables, task acceptance, start gates and planning dates. Use this file in the Agent workflow. |
+| `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled.xlsx` | Dated source snapshot / optional human-facing planning view only. It is not required or read by the Agent workflow; reconcile any approved task-record changes into `TASK_REGISTER.md`. |
 | `Home_Services_Marketplace_Implementation_Handoff_v1.0.1.docx` | Practical kickoff guide, execution sequence, mandatory gates, ownership/review rules, and known open/unverified items. |
 | `README_Home_Services_Marketplace_Handoff_Pack_v1.2.txt` | Pack contents, document authority, current open/unverified status, and planning-date caveat. Included inside the v1.2 handoff ZIP. |
 
 Supporting planning context:
 
-- `Home_Services_Marketplace_Detailed_Design_and_Implementation_Roadmap_v1.0_AR.docx` is supporting planning history only. It does not override the current SRS, Scope Baseline, Architecture, or Task Board.
+- `Home_Services_Marketplace_Detailed_Design_and_Implementation_Roadmap_v1.0_AR.docx` is supporting planning history only. It does not override the current SRS, Scope Baseline, Architecture, or `TASK_REGISTER.md`.
 
 ### 2.1 Document authority
 
@@ -54,7 +55,11 @@ Supporting planning context:
 - **MVP requirements:** SRS v2.1.
 - **MVP boundary and deferred/Production scope:** Scope Baseline v1.1, read together with SRS v2.1.
 - **Technical design:** Architecture v1.0.1 EN/AR, the current reconciled architecture.
-- **Task identity, ownership, dependencies, deliverables, gates, acceptance criteria, and target dates:** Task Board v1.2.
+- **Agent-facing task identity, ownership, dependencies, deliverables, task acceptance, start gates, and planning dates:** `TASK_REGISTER.md`.
+- **Shared ownership rules, sprint assumptions and milestone dates:** `GOVERNANCE.md`.
+- **Gate evidence and pass/fail requirements:** `QUALITY_GATES.md`.
+- **Codex capabilities, prompts and human-review boundaries:** `CODEX_PLAYBOOK.md`.
+- **Offline persistence/cache/draft/conflict design:** `modules/cross-cutting/offline-and-sync.md`.
 - **Kickoff and execution guidance:** Implementation Handoff v1.0.1.
 - **Pack index and status caveats:** README v1.2.
 - **Supporting roadmap:** planning context only; not an override source.
@@ -107,7 +112,7 @@ Do not assume a feature is in scope merely because a library or service is avail
 
 ## 6. Open and unverified items
 
-The v1.2 Handoff Pack records the following statuses as of **07 December 2026**. This is a dated snapshot, not live project status. Re-check the current Task Board, repository, and evidence before relying on any item.
+The v1.2 Handoff Pack records the following statuses as of **07 December 2026**. This is a dated snapshot, not live project status. Re-check `TASK_REGISTER.md`, repository artifacts, and evidence before relying on any item.
 
 | Item | Recorded status and required handling |
 |---|---|
@@ -126,7 +131,7 @@ The existence of handoff documents does not prove tests, integrations, deploymen
 
 ## 7. Execution sequence and gates
 
-Follow the latest Handoff and Task Board for the actual task order and dependency graph. Do not infer order from filenames, WBS numbering, or target dates alone.
+Follow `TASK_REGISTER.md`, `GOVERNANCE.md`, the latest Handoff and actual dependency evidence for task order and gates. Do not infer order from filenames, WBS numbering, or target dates alone.
 
 Before starting a task:
 
@@ -135,7 +140,7 @@ Before starting a task:
 3. Confirm required contracts, test environments, credentials, and external-service proofs are available.
 4. If a prerequisite is incomplete, report the blocker against the relevant WBS ID/gate. Do not bypass it or mark it complete by assumption.
 
-The Task Board is the execution register. Do not create competing task status or ownership records in agent-context files.
+`TASK_REGISTER.md` is the Agent-facing execution register. Do not create competing task status or ownership records in module/shared context files. Spreadsheet Dashboard and Allocation Review remain optional human-facing views, not Agent workflow inputs.
 
 ## 8. Context framework map
 
@@ -176,7 +181,9 @@ The shared framework is organized as follows. All ten Backend and all six cross-
 - [`flutter/reviews.md`](modules/flutter/reviews.md) — Customer Review after completion, one immutable Provider reply, and rating display.
 - [`flutter/notifications.md`](modules/flutter/notifications.md) — Post-login Android permission, device-token lifecycle and authorized push routing.
 - Additional backend, Flutter, and cross-cutting context files — load only when present and relevant to the task.
-- **Task execution brief (runtime only):** assembled from the current Task Board row, relevant supplemental sheets, applicable module contexts, authoritative sources, and required quality gates. It is working context, not a separate maintained file or source of truth.
-- `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
+- **Task execution brief (runtime only):** assembled from the selected `TASK_REGISTER.md` record, `GOVERNANCE.md`, `QUALITY_GATES.md`, applicable module contexts, relevant open decisions and authoritative project sources. It is working context, not a separate maintained file or source of truth.
+- [`GOVERNANCE.md`](GOVERNANCE.md) — shared governance and delivery milestones.
+- [`CODEX_PLAYBOOK.md`](CODEX_PLAYBOOK.md) — Codex testing/review playbook.
+- `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate `TASK_REGISTER.md` ownership or status.
 
-Keep the shared core identical for all team members. Give each Agent the shared core plus only the applicable module contexts. Generate the task execution brief on demand from the current Task Board and approved sources; do not create/maintain a separate file per WBS item. Update reusable derived context when an authoritative source changes; record the source/version used. Never allow derived context to become a competing source of truth.
+Keep the shared core identical for all team members. Give each Agent the shared core plus only the applicable module contexts. Generate the task execution brief on demand from `TASK_REGISTER.md` and approved sources; do not create/maintain a separate file per WBS item. The Excel Dashboard and Allocation Review are optional human-facing planning views only. Update reusable derived context when an authoritative source or approved task record changes; record the source/version used. Never allow derived context to become a competing source of truth.
