@@ -42,7 +42,15 @@ Supporting planning context:
 
 ### 2.1 Document authority
 
-- **Detailed conflict and authority rules:** [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md).\n- **Product/system overview:** [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).\n- **Technical invariants:** [ARCHITECTURE_GUARDRAILS.md](ARCHITECTURE_GUARDRAILS.md).\n- **Coding/testing practices:** [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md).\n- **Task execution protocol:** [EXECUTION_WORKFLOW.md](EXECUTION_WORKFLOW.md).\n- **Quality gates and evidence:** [QUALITY_GATES.md](QUALITY_GATES.md).\n- **Open decisions / validation:** [OPEN_DECISIONS.md](OPEN_DECISIONS.md).\n- **Module context map:** [modules/README.md](modules/README.md).\n- **MVP requirements:** SRS v2.1.
+- **Detailed conflict and authority rules:** [DOCUMENT_AUTHORITY.md](DOCUMENT_AUTHORITY.md).
+- **Product/system overview:** [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+- **Technical invariants:** [ARCHITECTURE_GUARDRAILS.md](ARCHITECTURE_GUARDRAILS.md).
+- **Coding/testing practices:** [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md).
+- **Task execution protocol:** [EXECUTION_WORKFLOW.md](EXECUTION_WORKFLOW.md).
+- **Quality gates and evidence:** [QUALITY_GATES.md](QUALITY_GATES.md).
+- **Open decisions / validation:** [OPEN_DECISIONS.md](OPEN_DECISIONS.md).
+- **Module context map:** [modules/README.md](modules/README.md).
+- **MVP requirements:** SRS v2.1.
 - **MVP boundary and deferred/Production scope:** Scope Baseline v1.1, read together with SRS v2.1.
 - **Technical design:** Architecture v1.0.1 EN/AR, the current reconciled architecture.
 - **Task identity, ownership, dependencies, deliverables, gates, acceptance criteria, and target dates:** Task Board v1.2.
@@ -130,7 +138,7 @@ The Task Board is the execution register. Do not create competing task status or
 
 ## 8. Context framework map
 
-The shared framework is organized as follows. The three Backend contexts listed below are present; other paths in the module index may still be planned until their files are created.
+The shared framework is organized as follows. The six Backend contexts listed below are present; other paths in the module index may still be planned until their files are created.
 
 - `/AGENTS.md` — repository-wide agent operating rules.
 - `docs/agent/START_HERE.md` — this entry point and project reference map.
@@ -141,7 +149,14 @@ The shared framework is organized as follows. The three Backend contexts listed 
 - [`docs/agent/EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) — task workflow, branch/PR, and handoff protocol.
 - [`docs/agent/QUALITY_GATES.md`](QUALITY_GATES.md) — acceptance and evidence requirements by gate.
 - [`docs/agent/OPEN_DECISIONS.md`](OPEN_DECISIONS.md) — decision register with owner, status, and decision evidence.
-- [`docs/agent/modules/README.md`](modules/README.md) — module context index and authoring guide.\n- [`backend/authentication-and-otp.md`](modules/backend/authentication-and-otp.md) — Backend registration, email OTP, sign-in and password reset.\n- [`backend/identity-and-access.md`](modules/backend/identity-and-access.md) — Firebase ID-token verification, application identity and authorization.\n- [`backend/accounts-and-profiles.md`](modules/backend/accounts-and-profiles.md) — UserAccount, role-specific profiles and Customer default address.\n- Additional `backend/`, `flutter/`, and `cross-cutting/` context files — load only when present and relevant to the task.
+- [`docs/agent/modules/README.md`](modules/README.md) — module context index and authoring guide.
+- [`backend/authentication-and-otp.md`](modules/backend/authentication-and-otp.md) — Backend registration, email OTP, sign-in and password reset.
+- [`backend/identity-and-access.md`](modules/backend/identity-and-access.md) — Firebase ID-token verification, application identity and authorization.
+- [`backend/accounts-and-profiles.md`](modules/backend/accounts-and-profiles.md) — UserAccount, role-specific profiles and Customer default address.
+- [`backend/provider-management.md`](modules/backend/provider-management.md) — Provider service, coverage and weekly schedule ownership.
+- [`backend/discovery.md`](modules/backend/discovery.md) — read-only provider search, filtering, sorting and projection.
+- [`backend/booking.md`](modules/backend/booking.md) — Booking lifecycle, negotiation, appointment proposals and clarification.
+- Additional backend, Flutter, and cross-cutting context files — load only when present and relevant to the task.
 - `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
 
