@@ -11,7 +11,7 @@
 2. Read this file completely.
 3. Read [`DOCUMENT_AUTHORITY.md`](DOCUMENT_AUTHORITY.md) before resolving a requirements/scope/architecture interpretation or conflict.
 4. Read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) when a product/system overview is useful.
-5. For implementation, read [`ARCHITECTURE_GUARDRAILS.md`](ARCHITECTURE_GUARDRAILS.md) and [`ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md); read [`EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) before starting, branching, handing off, or reporting a task.
+5. For implementation, read [`ARCHITECTURE_GUARDRAILS.md`](ARCHITECTURE_GUARDRAILS.md) and [`ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md); read [`EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) and complete the first-task GitHub preflight in [`GITHUB_AGENT_PERMISSIONS_CHECK.md`](GITHUB_AGENT_PERMISSIONS_CHECK.md) before starting, branching, handing off, or reporting a task.
 6. Before implementing a task, check relevant entries in [`OPEN_DECISIONS.md`](OPEN_DECISIONS.md). Before defining or claiming a test/gate result, read [`QUALITY_GATES.md`](QUALITY_GATES.md).
 7. Identify the exact WBS ID and its single human Owner in [`TASK_REGISTER.md`](TASK_REGISTER.md).
 8. Read that task's dependencies, deliverables, acceptance criteria, and applicable gates.
@@ -157,6 +157,7 @@ The shared framework is organized as follows. All ten Backend and all six cross-
 - [`docs/agent/ARCHITECTURE_GUARDRAILS.md`](ARCHITECTURE_GUARDRAILS.md) — maintainable technical invariants extracted from Architecture v1.0.1.
 - [`docs/agent/ENGINEERING_STANDARDS.md`](ENGINEERING_STANDARDS.md) — language/framework/code/test/security conventions.
 - [`docs/agent/EXECUTION_WORKFLOW.md`](EXECUTION_WORKFLOW.md) — task workflow, branch/PR, and handoff protocol.
+- [`docs/agent/GITHUB_AGENT_PERMISSIONS_CHECK.md`](GITHUB_AGENT_PERMISSIONS_CHECK.md) — tool-agnostic GitHub authentication, permission preflight, and first real task write verification.
 - [`docs/agent/QUALITY_GATES.md`](QUALITY_GATES.md) — acceptance and evidence requirements by gate.
 - [`docs/agent/OPEN_DECISIONS.md`](OPEN_DECISIONS.md) — decision register with owner, status, and decision evidence.
 - [`docs/agent/modules/README.md`](modules/README.md) — module context index and authoring guide.
