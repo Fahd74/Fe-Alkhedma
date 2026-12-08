@@ -30,6 +30,10 @@ Project workspace Skills are committed under `.agents/skills/` and may be activa
 
 - `wbs-task-workflow` for WBS explanations, plans, implementation, and reviews.
 - `simplify` when the user asks for focused, behavior-preserving code simplification, or when a clearly valuable in-scope cleanup is appropriate.
+- `firebase-security-review` for Firebase Auth, Firestore reads/rules, Backend authorization, privacy, or security-gate work.
+- `api-contract-integration` for Flask/Flutter endpoints, DTOs, OpenAPI, API client behavior, or cross-layer integration.
+- `flutter-rtl-design-system` for Flutter screens/widgets, approved Figma implementation, Arabic RTL, accessibility, or shared UI components.
+- `offline-cache-draft-safety` for Drift/SQLCipher, cache freshness, local drafts, account isolation, retry, or synchronization.
 - `superpowers-project-adapter` whenever the upstream Superpowers plugin/skills are available and relevant.
 
 Read `docs/agent/SKILLS.md` for the current team skill inventory and the per-member Superpowers plugin setup. Do not claim Superpowers is installed merely because its adapter exists in the repository.
