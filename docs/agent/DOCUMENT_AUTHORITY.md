@@ -160,7 +160,7 @@ These examples illustrate how to apply the sources; they are not permission to b
 | Offline behavior | SRS v2.1 and Architecture v1.0.1: read-only cache plus unsent drafts; user explicitly opens and submits drafts; no automatic business mutation replay. | Do not build an offline write queue, auto-submit drafts, or Last Write Wins. |
 | Logout cache/draft behavior | README v1.2 and Handoff v1.0.1 identify retain-vs-clear as an open Project Owner decision. Account/session isolation and `owner_uid` segregation remain mandatory. | Do not independently choose destructive cleanup or indefinite retention; never expose one account's local data to another. |
 | Repository setup statement | README/Handoff describe the repository as not connected when the pack was prepared on 07 Dec 2026. This is a historical pack-preparation statement. Current GitHub/repository state must be inspected separately. | Do not repeat historical setup notes as proof that the repository is currently missing or empty. |
-| Task statuses and target dates | Task Board v1.2 contains a dated planning snapshot and target dates. Current status requires actual repository/task evidence and Owner confirmation. | Do not mark a task Done because its due date passed, code was generated, or a planned milestone date arrived. |
+| Task statuses and target dates | `TASK_REGISTER.md` contains the 07 Dec 2026 planning/status snapshot and target dates. Current status requires actual repository/task evidence and Owner confirmation. | Do not mark a task Done because its due date passed, code was generated, or a planned milestone date arrived. |
 
 ## 6. Agent Task Register authority and execution status
 
@@ -218,7 +218,7 @@ Implementation artifacts and test results answer **what currently exists and wha
 - A deployment URL does not by itself prove release readiness or required quality gates.
 - Current repository structure and Git state must be inspected directly. Historical documents describing a prior repository state are not live repository evidence.
 
-When reporting status, use the vocabulary and evidence expectations in `AGENTS.md`, `QUALITY_GATES.md` (once present), the Task Board, and the relevant Architecture/Handoff gates.
+When reporting status, use the vocabulary and evidence expectations in `AGENTS.md`, `QUALITY_GATES.md`, `TASK_REGISTER.md`, `GOVERNANCE.md`, and the relevant Architecture/Handoff gates.
 
 ## 9. Agent Context files: derived, not authoritative
 
@@ -234,7 +234,7 @@ They may:
 They must not:
 
 - Introduce a new product rule, API contract, data schema, architecture decision, or scope change without source approval.
-- Overwrite or reinterpret the SRS, Scope Baseline, Architecture, or Task Board.
+- Overwrite or reinterpret the SRS, Scope Baseline, Architecture, or `TASK_REGISTER.md` without an approved task-record change.
 - Copy large sections of authoritative documents unnecessarily and create multiple sources of truth.
 - Present an unverified item as approved or a proposed implementation as a committed decision.
 
@@ -252,7 +252,7 @@ When an approved project decision changes:
 6. Update tests/contracts/plans only after the decision is recorded and dependencies are understood.
 7. Report the changed source version and affected downstream artifacts.
 
-Do not silently make changes to canonical source documents while performing ordinary Agent Context maintenance. A request to maintain Agent Context files is not authorization to rewrite the SRS, Scope Baseline, Architecture, Task Board, or handoff package.
+Do not silently make changes to canonical source documents while performing ordinary Agent Context maintenance. A request to maintain Agent Context files is not authorization to rewrite the SRS, Scope Baseline, Architecture or handoff package, or to change WBS fields in `TASK_REGISTER.md` without an approved task-record change.
 
 ## 11. Conflict escalation report template
 
