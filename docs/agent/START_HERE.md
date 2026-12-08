@@ -138,7 +138,7 @@ The Task Board is the execution register. Do not create competing task status or
 
 ## 8. Context framework map
 
-The shared framework is organized as follows. The nine Backend contexts listed below are present; other paths in the module index may still be planned until their files are created.
+The shared framework is organized as follows. All ten Backend contexts listed below are present. Two cross-cutting contexts are also available; other paths in the module index remain planned until their files are created.
 
 - `/AGENTS.md` — repository-wide agent operating rules.
 - `docs/agent/START_HERE.md` — this entry point and project reference map.
@@ -159,6 +159,9 @@ The shared framework is organized as follows. The nine Backend contexts listed b
 - [`backend/chat.md`](modules/backend/chat.md) — BookingChat ownership, Accepted-only participant chat, immutable text messages and closure.
 - [`backend/shared-media.md`](modules/backend/shared-media.md) — MediaAsset lifecycle, private signed storage access and consumer-owned attachment rules.
 - [`backend/notifications.md`](modules/backend/notifications.md) — device registration and direct post-commit business-event FCM delivery.
+- [`backend/reviews-and-ratings.md`](modules/backend/reviews-and-ratings.md) — Review, ProviderReply, completion eligibility, and RatingSummary ownership.
+- [`cross-cutting/api-client-and-contracts.md`](modules/cross-cutting/api-client-and-contracts.md) — shared HTTP envelopes, authentication headers, pagination, idempotency, and version conflicts.
+- [`cross-cutting/firebase-and-security.md`](modules/cross-cutting/firebase-and-security.md) — Firebase Auth/Firestore boundaries, server authorization, Security Rules, and Emulator gate.
 - Additional backend, Flutter, and cross-cutting context files — load only when present and relevant to the task.
 - `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
