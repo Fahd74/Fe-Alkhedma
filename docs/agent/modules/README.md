@@ -28,7 +28,7 @@ Do **not** load every module file by default. Use the task's WBS scope and depen
 
 ## 2. Backend module contexts
 
-The module names and ownership below follow Architecture v1.0.1 Sections 7–10. The first nine Backend contexts are present and linked below; remaining paths are planned until their files are created.
+The module names and ownership below follow Architecture v1.0.1 Sections 7–10. All ten Backend contexts are present and linked below.
 
 | Context file | Backend module ownership | Load when |
 |---|---|---|
@@ -39,7 +39,7 @@ The module names and ownership below follow Architecture v1.0.1 Sections 7–10.
 | [backend/discovery.md](backend/discovery.md) | Read-only provider/service queries, search, governorate filtering, sorting and pagination. | Search/listing/provider details and Discovery read models. |
 | [backend/booking.md](backend/booking.md) | Booking Aggregate Root, request snapshots, PriceOffer negotiation, AppointmentProposal, ClarificationRequest, cancellation, lifecycle and history. Negotiation/Clarification are within Booking. | Booking creation, edit locks, price/appointment agreement, clarification, rescheduling, cancellation, status transitions and concurrency. |
 | [backend/chat.md](backend/chat.md) | BookingChat and immutable text messages; eligibility comes from Booking. | Accepted-only chat, participant read access, message creation and read-only closure behavior. |
-| `backend/reviews-and-ratings.md` | Review, ProviderReply, completion eligibility and Review-owned RatingSummary. | Review/reply publication, immutable review data, rating summary updates and Discovery consumption. |
+| [backend/reviews-and-ratings.md](backend/reviews-and-ratings.md) | Review, ProviderReply, completion eligibility and Review-owned RatingSummary. | Review/reply publication, immutable review data, rating summary updates and Discovery consumption. |
 | [backend/notifications.md](backend/notifications.md) | DeviceRegistration, direct post-commit FCM attempts, technical send-outcome logs and invalid-token handling. | Device tokens, business-event push, send failure, token deactivation and permission contract. |
 | [backend/shared-media.md](backend/shared-media.md) | MediaAsset metadata, storage abstraction, physical file lifecycle and access integration. | Upload sessions, signed URLs, ownership/access, cleanup, storage provider or media validation. |
 
@@ -71,8 +71,8 @@ Load these when a task crosses several features or changes a shared integration.
 
 | Context file | Shared capability | Load when |
 |---|---|---|
-| `cross-cutting/api-client-and-contracts.md` | API client, token attachment, common envelopes, errors, pagination, Idempotency-Key and expectedVersion. | Flutter/Backend contract, networking, retries, error mapping or OpenAPI changes. |
-| `cross-cutting/firebase-and-security.md` | Firebase Auth, Firestore permitted reads, Rules, Emulator and Backend authorization. | Identity, direct Firestore access, Security Rules, private data or token validation. |
+| [cross-cutting/api-client-and-contracts.md](cross-cutting/api-client-and-contracts.md) | API client, token attachment, common envelopes, errors, pagination, Idempotency-Key and expectedVersion. | Flutter/Backend contract, networking, retries, error mapping or OpenAPI changes. |
+| [cross-cutting/firebase-and-security.md](cross-cutting/firebase-and-security.md) | Firebase Auth, Firestore permitted reads, Rules, Emulator and Backend authorization. | Identity, direct Firestore access, Security Rules, private data or token validation. |
 | `cross-cutting/media-and-storage.md` | Flutter compression, Backend validation, MediaAsset, signed URLs and Supabase Storage. | Profile/Booking/Clarification images, storage permissions or file lifecycle. |
 | `cross-cutting/offline-and-sync.md` | Drift, SQLCipher, Android Keystore, cache TTL/refresh, drafts, owner_uid isolation and 409 conflict review. | Any local persistence, offline screen, draft, account switch, synchronization or mutation retry behavior. |
 | `cross-cutting/design-system-and-localization.md` | Figma implementation, tokens, reusable UI, Arabic RTL and localization. | Shared widgets, theme, layouts, localization, accessibility or design-system changes. |
@@ -125,9 +125,10 @@ Create contexts in dependency/value order, not alphabetically:
 3. **Available:** Discovery.
 4. **Available:** Booking (including negotiation and clarification).
 5. **Available:** Chat; Shared Media; Notifications.
-6. Reviews & Ratings.
-7. Cross-cutting API, Firebase/Security, Offline/Sync, Media, Design System, Testing.
-8. Flutter feature contexts, aligned with the actual WBS and Figma screens.
+6. **Available:** Reviews & Ratings.
+7. **Available:** Cross-cutting API Client & Contracts; Firebase & Security.
+8. Remaining cross-cutting contexts: Offline/Sync, Media, Design System, Testing.
+9. Flutter feature contexts, aligned with the actual WBS and Figma screens.
 
 This is a documentation order only. Actual implementation start order is controlled by Task Board dependencies and gates, not this list.
 
