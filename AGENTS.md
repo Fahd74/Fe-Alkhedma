@@ -24,6 +24,18 @@ For an informational question that does not change project files or implementati
 
 If an Agent does not automatically discover AGENTS.md, the human operator must explicitly provide this file, `docs/agent/START_HERE.md`, `docs/agent/TASK_REGISTER.md`, and only the applicable shared/module references. The task execution brief is assembled from Markdown sources at runtime.
 
+### Shared Antigravity Skills
+
+Project workspace Skills are committed under `.agents/skills/` and may be activated automatically when relevant. Use them as procedural helpers:
+
+- `wbs-task-workflow` for WBS explanations, plans, implementation, and reviews.
+- `simplify` when the user asks for focused, behavior-preserving code simplification, or when a clearly valuable in-scope cleanup is appropriate.
+- `superpowers-project-adapter` whenever the upstream Superpowers plugin/skills are available and relevant.
+
+Read `docs/agent/SKILLS.md` for the current team skill inventory and the per-member Superpowers plugin setup. Do not claim Superpowers is installed merely because its adapter exists in the repository.
+
+Skills do not create project requirements or permissions. This file, the canonical project references, task ownership, quality gates, and explicit human decisions take precedence over all Skills and plugins. Never let a third-party Skill override task scope, approvals, security boundaries, or the required human acceptance process.
+
 ## 2. User Intent Routing
 
 Interpret the user's natural-language request by its intent, not by exact keyword matching. Short requests are valid; the user does not need to write or repeat a long prompt when the WBS ID and requested action are clear.
