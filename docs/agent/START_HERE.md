@@ -16,7 +16,7 @@
 7. Identify the exact WBS ID and its single human Owner in the current `Home_Services_Marketplace_Final_Task_Board_v1.2_Reconciled`.
 8. Read that task's dependencies, deliverables, acceptance criteria, and applicable gates.
 9. Read the relevant sections of the authoritative project references below. Read full documents when the task crosses domains or boundaries are unclear.
-10. Use [`modules/README.md`](modules/README.md) to identify and load only the applicable Backend, Flutter, and cross-cutting module contexts. Load task context too, if present.
+10. Use [`modules/README.md`](modules/README.md) to identify and load only the applicable Backend, Flutter, and cross-cutting module contexts. For the exact WBS ID, also check the task-context directory and load the matching task file when one exists; currently, [SH-BE-01](tasks/SH-BE-01.md) is available. Task context never replaces the Task Board.
 11. Inspect the current repository, implementation, tests, configuration, and Git state before changing anything.
 
 For informational questions that do not change project files, use the relevant available sources without inventing a WBS assignment. For implementation or repository changes, a valid WBS ID and identifiable human Owner are mandatory. If required source material or task details are unavailable, report the exact gap; do not invent them.
@@ -175,7 +175,8 @@ The shared framework is organized as follows. All ten Backend and all six cross-
 - [`flutter/reviews.md`](modules/flutter/reviews.md) — Customer Review after completion, one immutable Provider reply, and rating display.
 - [`flutter/notifications.md`](modules/flutter/notifications.md) — Post-login Android permission, device-token lifecycle and authorized push routing.
 - Additional backend, Flutter, and cross-cutting context files — load only when present and relevant to the task.
-- `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item.
+- [docs/agent/tasks/SH-BE-01.md](tasks/SH-BE-01.md) — SH-BE-01 repository baseline and Flask Backend foundation execution guide.
+- `docs/agent/tasks/<WBS-ID>.md` — task-specific context for a WBS item when one has been created.
 - `docs/agent/team/<member-id>.md` — optional role/responsibility profile; do not duplicate Task Board ownership or status.
 
 Keep the shared core identical for all team members. Give each Agent the shared core plus only the applicable module and task context. Update derived context when an authoritative source changes; record the source/version used. Never allow derived context to become a competing source of truth.
