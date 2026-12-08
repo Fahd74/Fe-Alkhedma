@@ -28,7 +28,7 @@ Do **not** load every module file by default. Use the task's WBS scope and depen
 
 ## 2. Backend module contexts
 
-The module names and ownership below follow Architecture v1.0.1 Sections 7–10. The first six Backend contexts are present and linked below; remaining paths are planned until their files are created.
+The module names and ownership below follow Architecture v1.0.1 Sections 7–10. The first nine Backend contexts are present and linked below; remaining paths are planned until their files are created.
 
 | Context file | Backend module ownership | Load when |
 |---|---|---|
@@ -38,10 +38,10 @@ The module names and ownership below follow Architecture v1.0.1 Sections 7–10.
 | [backend/provider-management.md](backend/provider-management.md) | ProviderService, fixed catalogue, ProviderCoverage, Governorate, ProviderWorkingSchedule and WorkingPeriod. | Provider setup, one-service replacement, Starting Price, governorate coverage and working hours. |
 | [backend/discovery.md](backend/discovery.md) | Read-only provider/service queries, search, governorate filtering, sorting and pagination. | Search/listing/provider details and Discovery read models. |
 | [backend/booking.md](backend/booking.md) | Booking Aggregate Root, request snapshots, PriceOffer negotiation, AppointmentProposal, ClarificationRequest, cancellation, lifecycle and history. Negotiation/Clarification are within Booking. | Booking creation, edit locks, price/appointment agreement, clarification, rescheduling, cancellation, status transitions and concurrency. |
-| `backend/chat.md` | BookingChat and immutable text messages; eligibility comes from Booking. | Accepted-only chat, participant read access, message creation and read-only closure behavior. |
+| [backend/chat.md](backend/chat.md) | BookingChat and immutable text messages; eligibility comes from Booking. | Accepted-only chat, participant read access, message creation and read-only closure behavior. |
 | `backend/reviews-and-ratings.md` | Review, ProviderReply, completion eligibility and Review-owned RatingSummary. | Review/reply publication, immutable review data, rating summary updates and Discovery consumption. |
-| `backend/notifications.md` | DeviceRegistration, direct post-commit FCM attempts, technical send-outcome logs and invalid-token handling. | Device tokens, business-event push, send failure, token deactivation and permission contract. |
-| `backend/shared-media.md` | MediaAsset metadata, storage abstraction, physical file lifecycle and access integration. | Upload sessions, signed URLs, ownership/access, cleanup, storage provider or media validation. |
+| [backend/notifications.md](backend/notifications.md) | DeviceRegistration, direct post-commit FCM attempts, technical send-outcome logs and invalid-token handling. | Device tokens, business-event push, send failure, token deactivation and permission contract. |
+| [backend/shared-media.md](backend/shared-media.md) | MediaAsset metadata, storage abstraction, physical file lifecycle and access integration. | Upload sessions, signed URLs, ownership/access, cleanup, storage provider or media validation. |
 
 **Important ownership rules:**
 - Booking alone changes Booking lifecycle state. Do not split Price Negotiation or Clarification into independent lifecycle-owning modules.
@@ -124,7 +124,7 @@ Create contexts in dependency/value order, not alphabetically:
 2. **Available:** Provider Management.
 3. **Available:** Discovery.
 4. **Available:** Booking (including negotiation and clarification).
-5. Chat; Shared Media; Notifications.
+5. **Available:** Chat; Shared Media; Notifications.
 6. Reviews & Ratings.
 7. Cross-cutting API, Firebase/Security, Offline/Sync, Media, Design System, Testing.
 8. Flutter feature contexts, aligned with the actual WBS and Figma screens.
