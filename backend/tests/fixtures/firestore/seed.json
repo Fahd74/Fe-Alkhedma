@@ -1,0 +1,48 @@
+{
+  "documents": [
+    {
+      "path": "userAccounts/test-customer-001",
+      "data": {
+        "accountId": "test-customer-001",
+        "role": "Customer",
+        "accountState": "Active"
+      }
+    },
+    {
+      "path": "customerProfiles/test-customer-001",
+      "data": {
+        "accountId": "test-customer-001",
+        "displayName": "Test Customer"
+      }
+    },
+    {
+      "path": "userAccounts/test-provider-001",
+      "data": {
+        "accountId": "test-provider-001",
+        "role": "Service Provider",
+        "accountState": "Active"
+      }
+    },
+    {
+      "path": "providerProfiles/test-provider-001",
+      "data": {
+        "accountId": "test-provider-001",
+        "displayName": "Test Provider"
+      }
+    },
+    {
+      "path": "providerDiscoveryEntries/test-provider-001_gov-cairo",
+      "data": {
+        "providerId": "test-provider-001",
+        "governorateId": "gov-cairo",
+        "serviceCategoryId": "cat-plumbing",
+        "providerName": "Test Provider",
+        "nameSearchPrefixes": ["t", "te", "tes", "test", "test ", "test p", "test pr", "test pro", "test prov", "test provi", "test provid", "test provide", "test provider"],
+        "startingPricePiastres": 30000,
+        "averageRating": 0,
+        "reviewCount": 0,
+        "hasReviews": false
+      }
+    }
+  ]
+}
