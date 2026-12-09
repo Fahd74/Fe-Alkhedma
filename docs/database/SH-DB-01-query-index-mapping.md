@@ -8,8 +8,8 @@ Source mapping: System Architecture v1.0.1, Sections 18.2–18.5; API contract b
 | Provider Booking requests | `providerAccountId`, `status` in Pending/Clarification, `latestActivityAt DESC`, document ID tie-breaker | Manifest included; Emulator query execution pending backend field/status fixture contract. |
 | Provider schedule | `providerAccountId`, Accepted/On The Way/In Progress, confirmed appointment order within requested month | **Blocked:** Architecture does not define the persisted appointment field path or exact date-range query. Do not guess an index. |
 | Booking history | participant account, terminal status (optionally one selected status), service appointment order, document ID tie-breaker | **Blocked:** participant-field selection and persisted service-appointment field path are not specified at field level. |
-| Discovery by rating | `governorateId`, `serviceCategoryId`, optional `nameSearchPrefixes` array membership; `hasReviews DESC`, `averageRating DESC`, `providerId ASC` | Manifest included. Contract puts providers without reviews last and uses stable provider ID order. |
-| Discovery by starting price | `governorateId`, `serviceCategoryId`, optional `nameSearchPrefixes` array membership; `startingPricePiastres ASC`, `providerId ASC` | Manifest included. |
+| Discovery by rating | Required `governorateId`; optional `serviceCategoryId` and `nameSearchPrefixes` array membership; `hasReviews DESC`, `averageRating DESC`, document ID tie-breaker | Manifest includes all four optional-filter combinations. Providers without reviews sort last. |
+| Discovery by starting price | Required `governorateId`; optional `serviceCategoryId` and `nameSearchPrefixes` array membership; `startingPricePiastres ASC`, document ID tie-breaker | Manifest includes all four optional-filter combinations. |
 
 Firestore appends the document-name ordering for composite indexes when omitted. Query cursors must still use the approved document-snapshot cursor and never offsets. `nameSearchPrefixes` token normalization remains implementation-open; this manifest assumes the approved array-membership lookup and does not define token generation.
 
