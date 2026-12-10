@@ -11,6 +11,9 @@ $baseUrl = "http://${EmulatorHost}:$EmulatorPort/v1/projects/$ProjectId/database
 
 function ConvertTo-FirestoreValue($Value) {
     if ($null -eq $Value) { return @{ nullValue = $null } }
+    if ($Value -is [System.Collections.IDictionary] -and $Value.Count -eq 1 -and $Value.Contains('$timestamp')) {
+        return @{ timestampValue = [string]$Value['$timestamp'] }
+    }
     if ($Value -is [bool]) { return @{ booleanValue = $Value } }
     if ($Value -is [string]) { return @{ stringValue = $Value } }
     if ($Value -is [byte] -or $Value -is [int16] -or $Value -is [int32] -or $Value -is [int64]) {
