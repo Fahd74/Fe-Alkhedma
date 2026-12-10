@@ -113,8 +113,9 @@ class _AppComponentPreviewScreenState extends State<AppComponentPreviewScreen> {
             const AppLoadingState(),
             const SizedBox(height: AppSpacing.xl),
             const AppEmptyState(
-              title: 'لا توجد حجوزات بعد',
-              description: 'ستظهر حجوزاتك هنا عند إنشائها',
+              title: 'لا توجد رسائل بعد',
+              description:
+                  'ابدأ المحادثة بتعريف مختصر بالمشكلة. المحادثة للتواصل فقط؛ السعر والموعد يتمان من داخل الحجز.',
             ),
             const SizedBox(height: AppSpacing.xl),
             AppErrorState(

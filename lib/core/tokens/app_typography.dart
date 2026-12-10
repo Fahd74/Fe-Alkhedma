@@ -23,8 +23,29 @@ class AppTypography {
   static const TextStyle buttonLabel = TextStyle(
     fontFamily: 'Cairo',
     fontWeight: FontWeight.w700, // Bold
+    fontVariations: [FontVariation('wght', 700)],
     fontSize: 16,
     height: 24 / 16, // Line height 24px
+    letterSpacing: 0,
+  );
+
+  /// Bold title used for empty and error states.
+  static const TextStyle titleMedium = TextStyle(
+    fontFamily: 'Cairo',
+    fontWeight: FontWeight.w700,
+    fontVariations: [FontVariation('wght', 700)],
+    fontSize: 18,
+    height: 28 / 18,
+    letterSpacing: 0,
+  );
+
+  /// Bold small label used for selected tabs and negotiation senders.
+  static const TextStyle bodySmallStrong = TextStyle(
+    fontFamily: 'Cairo',
+    fontWeight: FontWeight.w700,
+    fontVariations: [FontVariation('wght', 700)],
+    fontSize: 13,
+    height: 20 / 13,
     letterSpacing: 0,
   );
 

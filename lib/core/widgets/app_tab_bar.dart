@@ -25,32 +25,28 @@ class AppTabBar extends StatelessWidget {
   final ValueChanged<AppTab> onSelected;
   final AppTabRole role;
 
-  List<({AppTab tab, String label, String? asset, IconData? icon})> get _tabs =>
+  List<({AppTab tab, String label, String asset})> get _tabs =>
       role == AppTabRole.customer
       ? const [
           (
             tab: AppTab.home,
             label: 'الرئيسية',
             asset: 'assets/icons/tab_icon_home.svg',
-            icon: null,
           ),
           (
             tab: AppTab.bookings,
             label: 'حجوزاتي',
             asset: 'assets/icons/tab_icon_bookings.svg',
-            icon: null,
           ),
           (
             tab: AppTab.chats,
             label: 'محادثاتي',
             asset: 'assets/icons/tab_icon_chats.svg',
-            icon: null,
           ),
           (
             tab: AppTab.profile,
             label: 'حسابي',
             asset: 'assets/icons/tab_icon_profile.svg',
-            icon: null,
           ),
         ]
       : const [
@@ -58,25 +54,21 @@ class AppTabBar extends StatelessWidget {
             tab: AppTab.home,
             label: 'الرئيسية',
             asset: 'assets/icons/tab_icon_home.svg',
-            icon: null,
           ),
           (
             tab: AppTab.requests,
             label: 'الطلبات',
             asset: 'assets/icons/tab_icon_bookings.svg',
-            icon: null,
           ),
           (
             tab: AppTab.calendar,
             label: 'التقويم',
-            asset: null,
-            icon: Icons.calendar_month_outlined,
+            asset: 'assets/icons/tab_icon_calendar.svg',
           ),
           (
             tab: AppTab.profile,
             label: 'حسابي',
             asset: 'assets/icons/tab_icon_profile.svg',
-            icon: null,
           ),
         ];
 
@@ -104,7 +96,6 @@ class AppTabBar extends StatelessWidget {
                     child: _TabItem(
                       label: item.label,
                       asset: item.asset,
-                      icon: item.icon,
                       selected: selected == item.tab,
                       isHome: item.tab == AppTab.home,
                       onTap: () => onSelected(item.tab),
@@ -123,15 +114,13 @@ class _TabItem extends StatelessWidget {
   const _TabItem({
     required this.label,
     required this.asset,
-    required this.icon,
     required this.selected,
     required this.isHome,
     required this.onTap,
   });
 
   final String label;
-  final String? asset;
-  final IconData? icon;
+  final String asset;
   final bool selected;
   final bool isHome;
   final VoidCallback onTap;
@@ -139,17 +128,15 @@ class _TabItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected ? AppColors.textPrimary : AppColors.textSecondary;
-    final iconWidget = asset != null
-        ? SvgPicture.asset(
-            asset!,
-            width: AppDimensions.tabIconSize,
-            height: AppDimensions.tabIconSize,
-            excludeFromSemantics: true,
-            colorFilter: selected && isHome
-                ? null
-                : ColorFilter.mode(color, BlendMode.srcIn),
-          )
-        : Icon(icon, size: AppDimensions.tabIconSize, color: color);
+    final iconWidget = SvgPicture.asset(
+      asset,
+      width: AppDimensions.tabIconSize,
+      height: AppDimensions.tabIconSize,
+      excludeFromSemantics: true,
+      colorFilter: selected && isHome
+          ? null
+          : ColorFilter.mode(color, BlendMode.srcIn),
+    );
 
     return Semantics(
       button: true,
@@ -177,7 +164,10 @@ class _TabItem extends StatelessWidget {
                       color: selected
                           ? AppColors.textPrimary
                           : AppColors.textSecondary,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                      fontVariations: selected
+                          ? const [FontVariation('wght', 700)]
+                          : null,
                     ),
                   ),
                 ],

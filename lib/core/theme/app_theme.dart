@@ -23,7 +23,7 @@ abstract final class AppTheme {
         titleLarge: AppTypography.headingSection.copyWith(
           color: AppColors.textPrimary,
         ),
-        titleMedium: AppTypography.inputLabel.copyWith(
+        titleMedium: AppTypography.titleMedium.copyWith(
           color: AppColors.textPrimary,
         ),
         bodyLarge: AppTypography.inputLabel.copyWith(

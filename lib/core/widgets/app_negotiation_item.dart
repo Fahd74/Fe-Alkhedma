@@ -44,9 +44,8 @@ class AppNegotiationItem extends StatelessWidget {
               children: [
                 Text(
                   sender,
-                  style: AppTypography.bodySmall.copyWith(
+                  style: AppTypography.bodySmallStrong.copyWith(
                     color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs),

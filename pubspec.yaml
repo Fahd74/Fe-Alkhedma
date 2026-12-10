@@ -74,6 +74,8 @@ flutter:
           weight: 500
         - asset: assets/fonts/Cairo-SemiBold.ttf
           weight: 600
+        - asset: assets/fonts/Cairo-Variable.ttf
+          weight: 700
     - family: Poppins
       fonts:
         - asset: assets/fonts/Poppins-SemiBold.ttf

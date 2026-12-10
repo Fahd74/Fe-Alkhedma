@@ -24,7 +24,12 @@ class AppLoadingState extends StatelessWidget {
               semanticsLabel: 'جارٍ التحميل',
             ),
             const SizedBox(height: AppSpacing.md),
-            Text(label, style: AppTypography.bodySmall),
+            Text(
+              label,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
           ],
         ),
       ),
@@ -32,50 +37,53 @@ class AppLoadingState extends StatelessWidget {
   }
 }
 
+/// Empty content treatment based on the approved chat empty state.
 class AppEmptyState extends StatelessWidget {
   const AppEmptyState({
     required this.title,
     this.description,
-    this.icon = Icons.inbox_outlined,
     this.action,
     super.key,
   });
 
   final String title;
   final String? description;
-  final IconData icon;
   final Widget? action;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 40, color: AppColors.textSecondary),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: AppTypography.headingSection,
-            ),
-            if (description != null) ...[
-              const SizedBox(height: AppSpacing.sm),
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 350),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
               Text(
-                description!,
+                title,
                 textAlign: TextAlign.center,
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
+                style: AppTypography.titleMedium.copyWith(
+                  color: AppColors.textPrimary,
                 ),
               ),
+              if (description != null) ...[
+                const SizedBox(height: AppSpacing.xs + 2),
+                Text(
+                  description!,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.captionRegular.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+              if (action != null) ...[
+                const SizedBox(height: AppSpacing.lg),
+                action!,
+              ],
             ],
-            if (action != null) ...[
-              const SizedBox(height: AppSpacing.lg),
-              action!,
-            ],
-          ],
+          ),
         ),
       ),
     );
@@ -102,7 +110,6 @@ class AppErrorState extends StatelessWidget {
       child: AppEmptyState(
         title: 'تعذر إكمال الطلب',
         description: message,
-        icon: Icons.error_outline,
         action: onRetry == null
             ? null
             : AppButton(
