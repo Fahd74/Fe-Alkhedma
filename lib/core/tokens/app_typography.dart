@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Design System Typography Tokens
 ///
-/// All text styles extracted from Figma Design System (Node 1:2).
-/// Fonts: Cairo (Arabic) and Poppins (Latin numerals for prices)
-/// Source: Alkhedma Home Services Marketplace
-/// Last verified: 2024
+/// Text styles for the approved Figma Design System.
+/// Cairo is used for Arabic UI; Poppins is used for Latin prices.
 ///
 /// Usage:
 /// ```dart
@@ -23,7 +20,8 @@ class AppTypography {
   /// Button Label
   /// Font: Cairo Bold, 16px, 24px line height
   /// Used for: button text across all button variants
-  static final TextStyle buttonLabel = GoogleFonts.cairo(
+  static const TextStyle buttonLabel = TextStyle(
+    fontFamily: 'Cairo',
     fontWeight: FontWeight.w700, // Bold
     fontSize: 16,
     height: 24 / 16, // Line height 24px
@@ -37,7 +35,8 @@ class AppTypography {
   /// Section Heading
   /// Font: Cairo SemiBold, 17px, 26px line height
   /// Used for: section titles, card headers
-  static final TextStyle headingSection = GoogleFonts.cairo(
+  static const TextStyle headingSection = TextStyle(
+    fontFamily: 'Cairo',
     fontWeight: FontWeight.w600, // SemiBold
     fontSize: 17,
     height: 26 / 17, // Line height 26px
@@ -51,7 +50,8 @@ class AppTypography {
   /// Body Small
   /// Font: Cairo Medium, 13px, 20px line height
   /// Used for: small body text, tabs, status chips, negotiation sender names
-  static final TextStyle bodySmall = GoogleFonts.cairo(
+  static const TextStyle bodySmall = TextStyle(
+    fontFamily: 'Cairo',
     fontWeight: FontWeight.w500, // Medium
     fontSize: 13,
     height: 20 / 13, // Line height 20px
@@ -65,7 +65,8 @@ class AppTypography {
   /// Input Label & Value
   /// Font: Cairo Medium, 14px, 22px line height
   /// Used for: input field labels and entered values
-  static final TextStyle inputLabel = GoogleFonts.cairo(
+  static const TextStyle inputLabel = TextStyle(
+    fontFamily: 'Cairo',
     fontWeight: FontWeight.w500, // Medium
     fontSize: 14,
     height: 22 / 14, // Line height 22px
@@ -79,7 +80,8 @@ class AppTypography {
   /// Caption Regular
   /// Font: Cairo Regular, 12px, 18px line height
   /// Used for: timestamps, hints, captions, floor notes
-  static final TextStyle captionRegular = GoogleFonts.cairo(
+  static const TextStyle captionRegular = TextStyle(
+    fontFamily: 'Cairo',
     fontWeight: FontWeight.w400, // Regular
     fontSize: 12,
     height: 18 / 12, // Line height 18px
@@ -93,7 +95,8 @@ class AppTypography {
   /// Price Small (Negotiation)
   /// Font: Poppins SemiBold, 17px, 24px line height
   /// Used for: negotiation item prices
-  static final TextStyle priceSmall = GoogleFonts.poppins(
+  static const TextStyle priceSmall = TextStyle(
+    fontFamily: 'Poppins',
     fontWeight: FontWeight.w600, // SemiBold
     fontSize: 17,
     height: 24 / 17, // Line height 24px
@@ -103,7 +106,8 @@ class AppTypography {
   /// Price Large (Quote Card)
   /// Font: Poppins SemiBold, 28px, 36px line height
   /// Used for: quote card main price display
-  static final TextStyle priceLarge = GoogleFonts.poppins(
+  static const TextStyle priceLarge = TextStyle(
+    fontFamily: 'Poppins',
     fontWeight: FontWeight.w600, // SemiBold
     fontSize: 28,
     height: 36 / 28, // Line height 36px
@@ -132,7 +136,9 @@ class AppTypography {
   /// ```
   static TextStyle withOpacity(TextStyle baseStyle, double opacity) {
     return baseStyle.copyWith(
-      color: (baseStyle.color ?? const Color(0xFF000000)).withOpacity(opacity),
+      color: (baseStyle.color ?? const Color(0xFF000000)).withValues(
+        alpha: opacity,
+      ),
     );
   }
 }

@@ -1,9 +1,7 @@
 /// Design System Spacing Tokens
 ///
-/// All spacing values extracted from Figma Design System (Node 1:2).
-/// Base scale: 4px increments
+/// Spacing values from the approved Figma Design System.
 /// Source: Alkhedma Home Services Marketplace
-/// Last verified: 2024
 ///
 /// Usage:
 /// ```dart
@@ -29,10 +27,9 @@ class AppSpacing {
   /// Used for: larger padding (cards, negotiation items, sections)
   static const double lg = 16.0;
 
-  /// Extra Large spacing - 24px
-  /// Used for: button horizontal padding, wide gaps
-  static const double xl = 24.0;
+  /// Extra large spacing - 20px.
+  static const double xl = 20.0;
 
-  // Alias for consistency with Figma naming (2xl = xl in this system)
-  static const double xxl = xl;
+  /// 2x extra large spacing - 24px.
+  static const double xxl = 24.0;
 }
