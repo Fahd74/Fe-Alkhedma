@@ -1,7 +1,7 @@
 # SH-SEC-01 Authorization Matrix
 
-**Status:** Draft — implementation and security-gate evidence pending  
-**Human Owner:** Ramez  
+**Status:** Draft — implementation and security-gate evidence pending
+**Human Owner:** Ramez
 **Purpose:** Trace the approved direct Firestore read paths and Backend authorization responsibilities without introducing a new data schema or changing product policy.
 
 This matrix is derived from Architecture v1.0.1, Sections 12.3 and 18.2–18.7, the SH-API-01 `x-direct-read-paths` contract, and the SH-SEC-01 record in `docs/agent/TASK_REGISTER.md`. It does not claim that Firestore Rules or the Security Gate are complete.
