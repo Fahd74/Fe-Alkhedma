@@ -1,26 +1,44 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
 import 'core/screens/app_component_preview_screen.dart';
 import 'core/theme/app_theme.dart';
+import 'core/bloc/app_bloc_observer.dart';
+import 'core/di/injection_container.dart';
+import 'core/router/app_router.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  Bloc.observer = const AppBlocObserver();
+  await initDependencies();
+  runApp(const FeAlkhedmaApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class FeAlkhedmaApp extends StatelessWidget {
+  const FeAlkhedmaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'الخدمة',
+    return MaterialApp.router(
+      title: 'سوق الخدمات المنزلية',
       debugShowCheckedModeBanner: false,
       locale: const Locale('ar'),
-      supportedLocales: const [Locale('ar')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: const [
+        Locale('ar'),
+      ],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: AppTheme.light,
-      home: const AppComponentPreviewScreen(),
+      routerConfig: appRouter,
+      builder: (context, child) {
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
     );
   }
 }
